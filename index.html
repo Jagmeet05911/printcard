@@ -14,11 +14,26 @@ function getCardSize() {
 
 document.getElementById("cardSize").addEventListener("change", function () {
   document.getElementById("customSize").hidden = this.value !== "custom";
+
+  // ਸਾਈਜ਼ ਬਦਲਣ 'ਤੇ Preview ਨੂੰ ਦੁਬਾਰਾ ਬਣਾਉ
+  if (typeof renderPreview === "function") {
+    renderPreview();
+  }
 });
 
-// Standard pocket card size: 85.6 × 54 mm
-const size = getCardSize();
-const gap = 24;
-const margin = 35;
-const cardW = 1012;
-const cardH = Math.round(cardW * size.height / size.width);
+// Standard pocket card size: 85.6 × 53.98 mm
+function getCardDimensions() {
+  const size = getCardSize();
+
+  if (!Number.isFinite(size.width) ||
+      !Number.isFinite(size.height) ||
+      size.width <= 0 ||
+      size.height <= 0) {
+    throw new Error("ਕਾਰਡ ਦਾ ਸਹੀ ਸਾਈਜ਼ ਚੁਣੋ।");
+  }
+
+  const cardW = 1012;
+  const cardH = Math.round(cardW * size.height / size.width);
+
+  return { width: cardW, height: cardH };
+}
