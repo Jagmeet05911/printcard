@@ -1,27 +1,3 @@
-
-<label for="cardSize">Pocket Card Size</label>
-<select id="cardSize">
-  <option value="85.6,54">Standard Card — 85.6 × 54 mm</option>
-  <option value="86,54">86 × 54 mm</option>
-  <option value="90,57">90 × 57 mm</option>
-  <option value="custom">Custom Size</option>
-</select>
-
-<div id="customSize" class="row" hidden>
-  <div>
-    <label for="cardWidth">Width (mm)</label>
-    <input id="cardWidth" type="number" min="30" max="200" value="85.6" step="0.1">
-  </div>
-  <div>
-    <label for="cardHeight">Height (mm)</label>
-    <input id="cardHeight" type="number" min="20" max="150" value="54" step="0.1">
-  </div>
-</div>
-
-<p class="small">
-  Standard card size: 85.6 × 54 mm. Print ਕਰਦੇ ਸਮੇਂ Actual Size / 100% ਚੁਣੋ।
-</p>
-
 function getCardSize() {
   const choice = document.getElementById("cardSize").value;
 
@@ -39,53 +15,10 @@ function getCardSize() {
 document.getElementById("cardSize").addEventListener("change", function () {
   document.getElementById("customSize").hidden = this.value !== "custom";
 });
-const gap=24, margin=35, cardW=1012, cardH=Math.round(cardW*54/85.6);
+
+// Standard pocket card size: 85.6 × 54 mm
 const size = getCardSize();
-const gap = 24, margin = 35;
+const gap = 24;
+const margin = 35;
 const cardW = 1012;
 const cardH = Math.round(cardW * size.height / size.width);
-const size = getCardSize();
-const sides = selectedSides();
-const mmPerPixel = size.width / 1012;
-const cardH = size.height;
-
-if (document.getElementById("a4Output").checked) {
-  pdf.deletePage(1);
-  pdf.addPage("a4", "portrait");
-
-  const margin = 10;
-  let y = 10;
-
-  for (let i = 0; i < sides.length; i++) {
-    const c = makeCropCanvas(sides[i]);
-    if (!c) throw new Error("Crop missing");
-
-    const { jsPDF } = window.jspdf;
-    const temp = document.createElement("canvas");
-    temp.width = 1012;
-    temp.height = Math.round(1012 * size.height / size.width);
-    temp.getContext("2d").drawImage(c, 0, 0, temp.width, temp.height);
-
-    if (y + cardH > 287) {
-      pdf.addPage("a4", "portrait");
-      y = 10;
-    }
-
-    pdf.addImage(temp.toDataURL("image/jpeg", 0.96),
-      "JPEG", margin, y, size.width, cardH);
-
-    if (document.getElementById("cutMarks").checked) {
-      pdf.setLineWidth(0.2);
-      pdf.rect(margin, y, size.width, cardH);
-    }
-
-    y += cardH + 8;
-  }
-} else {
-  pdf.deletePage(1);
-  pdf.addPage([size.width + 10, size.height + 10], "portrait");
-  const c = makeCropCanvas(sides[0]);
-  if (!c) throw new Error("Crop missing");
-  pdf.addImage(c.toDataURL("image/jpeg", 0.96),
-    "JPEG", 5, 5, size.width, size.height);
-}
