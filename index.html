@@ -60,7 +60,7 @@ main.file-printer{display:block!important;margin:0!important;padding:0!important
 <p class="home-intro">ਪਹਿਲਾਂ ਆਪਣੀ ਲੋੜ ਚੁਣੋ, ਫਿਰ ਉਸ ਸੇਵਾ ਦੇ ਵਿਕਲਪ ਖੋਲ੍ਹੋ।</p>
 <div class="service-grid">
 <a class="service-card print-category primary-card" data-category="Aadhaar Card" href="#documentPrinter"><div class="service-icon">🪪</div><strong>Aadhaar Print</strong><span>ਅਸਲੀ Aadhaar PDF / ਫੋਟੋ ਅੱਪਲੋਡ ਕਰੋ ਅਤੇ ਪ੍ਰਿੰਟ ਕਰੋ</span></a>
-<a class="service-card print-category" data-category="PAN Card" href="#documentPrinter"><div class="service-icon">💳</div><strong>PAN Card Print</strong><span>ਅਸਲੀ PAN ਫਾਈਲ ਦਾ ਸਾਈਜ਼ ਸੈੱਟ ਕਰਕੇ ਪ੍ਰਿੰਟ ਕਰੋ</span></a>
+<a class="service-card print-category" data-category="PAN Card" href="#documentPrinter"><div class="service-icon">💳</div><strong>PAN Card Print — Front Only</strong><span>ਅਸਲੀ PAN ਫਾਈਲ ਦਾ ਸਾਈਜ਼ ਸੈੱਟ ਕਰਕੇ ਪ੍ਰਿੰਟ ਕਰੋ</span></a>
 <a class="service-card print-category" data-category="Voter Card" href="#documentPrinter"><div class="service-icon">🗳️</div><strong>Voter Card Print</strong><span>ਅਸਲੀ Voter ਫਾਈਲ ਅੱਪਲੋਡ ਕਰਕੇ ਪ੍ਰਿੰਟ ਕਰੋ</span></a>
 <a class="service-card print-category" data-category="e-Shram Card" href="#documentPrinter"><div class="service-icon">👷</div><strong>e-Shram Card Print</strong><span>Front ਅਤੇ Back ਦੋਵੇਂ ਪਾਸੇ ਸੈੱਟ ਕਰਕੇ ਪ੍ਰਿੰਟ ਕਰੋ</span></a>
 <a class="service-card print-category" data-category="EPF / UAN" href="#documentPrinter"><div class="service-icon">🏦</div><strong>EPF / UAN Print</strong><span>ਅਸਲੀ PF / UAN ਦਸਤਾਵੇਜ਼ ਪ੍ਰਿੰਟ ਕਰੋ</span></a>
@@ -76,11 +76,13 @@ main.file-printer{display:block!important;margin:0!important;padding:0!important
 <select id="docCategory"><option>Aadhaar Card</option><option>PAN Card</option><option>Voter Card</option><option>e-Shram Card</option><option>EPF / UAN</option><option>ਹੋਰ ਦਸਤਾਵੇਜ਼ / ID</option></select>
 <label for="frontUpload">Front Side — ਅੱਗੇ ਵਾਲੀ ਫੋਟੋ</label>
 <input id="frontUpload" type="file" accept="image/*,application/pdf">
-<label for="backUpload">Back Side — ਪਿੱਛੇ ਵਾਲੀ ਫੋਟੋ</label>
-<input id="backUpload" type="file" accept="image/*">
+<div id="backSideGroup">
+<label for="backUpload">Back Side — ਪਿੱਛੇ ਵਾਲੀ ਫੋਟੋ (ਦੋਵੇਂ ਪਾਸਿਆਂ ਵਾਲੇ ਕਾਰਡਾਂ ਲਈ)</label>
+<input id="backUpload" type="file" accept="image/*,application/pdf">
+</div>
 <label for="fileUpload">ਜਾਂ PDF / ਹੋਰ ਫੋਟੋ ਫਾਈਲਾਂ ਇਕੱਠੀਆਂ ਅੱਪਲੋਡ ਕਰੋ</label>
 <input id="fileUpload" type="file" accept="application/pdf,image/*" multiple>
-<p class="hint">e-Shram ਵਰਗੇ ਦੋ-ਪਾਸੇ ਵਾਲੇ ਕਾਰਡ ਲਈ Front ਅਤੇ Back ਵੱਖ-ਵੱਖ ਚੁਣੋ। ਇੱਕੋ ਫਰੰਟ ਫੋਟੋ ਵਿੱਚ ਬੈਕ ਆਪਣੇ ਆਪ ਨਹੀਂ ਆ ਸਕਦਾ। PDF ਚੁਣਨ ਨਾਲ ਉਸਦੇ ਸਾਰੇ ਪੇਜ ਆਉਣਗੇ। JPG, PNG ਅਤੇ WEBP ਵੀ ਸਹਾਇਕ ਹਨ। ਫਾਈਲ ਤੁਹਾਡੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਹੀ ਰਹੇਗੀ।</p>
+<p class="hint" id="sideHint">ਜ਼ਿਆਦਾਤਰ ਕਾਰਡਾਂ ਲਈ Front ਅਤੇ Back ਦੋਵੇਂ ਚੁਣੋ। ਜੇ ਇੱਕ PDF ਵਿੱਚ ਦੋਵੇਂ ਪੇਜ ਹਨ ਤਾਂ ਉਹ PDF ਵੀ ਚੁਣ ਸਕਦੇ ਹੋ। PAN Card ਲਈ ਸਿਰਫ਼ Front Side ਲੋੜੀਂਦੀ ਹੈ।</p>
 <div class="grid2"><div><label for="sizePreset">ਪ੍ਰਿੰਟ ਸਾਈਜ਼</label><select id="sizePreset"><option value="85.6,54">ATM / PVC Card — 85.6 × 54 mm</option><option value="90,55">90 × 55 mm</option><option value="custom">ਆਪਣਾ ਸਾਈਜ਼</option></select></div><div><label for="fitMode">ਫਾਈਲ ਕਿਵੇਂ ਫਿੱਟ ਕਰਨੀ ਹੈ?</label><select id="fitMode"><option value="contain">Fit — ਪੂਰੀ ਫਾਈਲ ਦਿਖਾਓ</option><option value="cover">Fill — ਕਿਨਾਰਿਆਂ ਤੋਂ Crop ਹੋ ਸਕਦੀ ਹੈ</option></select></div></div>
 <div class="grid2" id="customDimensions" hidden><div><label for="outWidth">ਚੌੜਾਈ (mm)</label><input id="outWidth" type="number" min="10" max="297" step="0.1" value="85.6"></div><div><label for="outHeight">ਉਚਾਈ (mm)</label><input id="outHeight" type="number" min="10" max="420" step="0.1" value="54"></div></div>
 <div class="grid2"><div><label for="cropZoom">Crop / Zoom</label><input id="cropZoom" type="range" min="1" max="3" step="0.05" value="1"></div><div><label for="cropX">Crop ਖੱਬੇ / ਸੱਜੇ</label><input id="cropX" type="range" min="0" max="100" value="50"></div></div><label for="cropY">Crop ਉੱਪਰ / ਹੇਠਾਂ</label><input id="cropY" type="range" min="0" max="100" value="50">
@@ -168,8 +170,19 @@ function collectSelectedFiles(){
  return list;
 }
 [upload,frontUpload,backUpload].forEach(el=>el.addEventListener('change',()=>loadFiles(collectSelectedFiles())));
+function updateSideOptions(){
+ const frontOnly=$('docCategory').value==='PAN Card';
+ $('backSideGroup').hidden=frontOnly;
+ $('sideHint').textContent=frontOnly
+  ?'PAN Card ਲਈ ਸਿਰਫ਼ Front Side ਅੱਪਲੋਡ ਕਰੋ। Back Side ਦੀ ਲੋੜ ਨਹੀਂ ਹੈ।'
+  :'ਇਸ ਦਸਤਾਵੇਜ਼ ਲਈ ਆਮ ਤੌਰ ’ਤੇ Front ਅਤੇ Back ਦੋਵੇਂ ਪਾਸੇ ਚਾਹੀਦੇ ਹਨ। ਦੋਵੇਂ ਵੱਖ-ਵੱਖ ਚੁਣੋ ਜਾਂ ਦੋ ਪੇਜਾਂ ਵਾਲੀ PDF ਅੱਪਲੋਡ ਕਰੋ।';
+ if(frontOnly&&backUpload.files.length){backUpload.value='';loadFiles(collectSelectedFiles())}
+}
+$('docCategory').addEventListener('change',updateSideOptions);
+updateSideOptions();
 document.querySelectorAll('.print-category').forEach(a=>a.addEventListener('click',()=>{
  $('docCategory').value=a.dataset.category||'ਹੋਰ ਦਸਤਾਵੇਜ਼ / ID';
+ updateSideOptions();
 }));
 $('sizePreset').addEventListener('change',()=>{$('customDimensions').hidden=$('sizePreset').value!=='custom';if(currentItems.length)refreshPreview()});
 ['outWidth','outHeight','fitMode','paperChoice','gapSize','rotateFile','copyCount','cropZoom','cropX','cropY'].forEach(id=>$(id).addEventListener('input',()=>{if(currentItems.length)refreshPreview()}));
