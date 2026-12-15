@@ -30,6 +30,26 @@ button{border:0;border-radius:10px;padding:11px 15px;font:inherit;font-weight:70
 @media(max-width:820px){main{grid-template-columns:1fr}.stage{min-height:320px}.panel,.preview-panel{padding:16px}}
 @media(max-width:420px){header{padding:16px}.brand{font-size:20px}.grid2{gap:8px}.stage{padding:10px;min-height:260px}.card-body{gap:10px;padding:10px}.card-top{padding:9px 11px}.logo{width:36px;height:36px}.card-foot{padding:6px 9px}}
 @media print{@page{size:var(--print-page-size,A4);margin:8mm}body{background:white}header,.panel,.preview-head,.hint{display:none!important}main{display:block;margin:0;padding:0;max-width:none}.preview-panel{border:0;padding:0;box-shadow:none}.stage{display:grid;grid-template-columns:repeat(auto-fill,var(--print-card-width,85.6mm));gap:5mm;align-content:start;justify-content:start;min-height:0;padding:0;background:white}.id-card{width:var(--print-card-width,85.6mm);height:var(--print-card-height,53.98mm);aspect-ratio:auto;box-shadow:none;border:1px solid #cbd5df;border-radius:2mm;break-inside:avoid}.id-card.back{margin-top:8mm}}
+
+.file-printer{grid-template-columns:minmax(280px,390px) 1fr!important}
+.file-preview{min-height:420px;padding:18px;display:flex;flex-wrap:wrap;align-content:flex-start;align-items:flex-start;justify-content:center;gap:8px;background:#edf2f7;border-radius:12px;overflow:auto}
+.empty-preview{width:100%;min-height:360px;display:grid;place-content:center;text-align:center;color:#71869a;line-height:2}
+.print-item{width:var(--item-width,85.6mm);height:var(--item-height,54mm);background:#fff;display:grid;place-items:center;overflow:hidden;border:1px solid #cbd5df;box-shadow:0 3px 12px #102a4318;flex:none}
+.print-item img,.print-item canvas{width:100%;height:100%;object-fit:var(--fit-mode,contain);display:block}
+.print-item canvas{object-fit:fill}
+.file-preview .print-item{width:min(var(--preview-width,323px),100%);height:auto;aspect-ratio:var(--item-ratio,1.585);max-height:440px}
+.file-preview .print-item img,.file-preview .print-item canvas{width:100%;height:100%;object-fit:var(--fit-mode,contain)}
+@media(max-width:820px){.file-printer{grid-template-columns:1fr!important}.file-preview{min-height:280px}}
+@media print{
+@page{size:var(--paper-size,A4);margin:5mm}
+body{background:white!important}
+header,.home,.file-printer>.panel,.preview-head,.hint{display:none!important}
+main.file-printer{display:block!important;margin:0!important;padding:0!important;max-width:none!important}
+.file-printer>.preview-panel{display:block!important;border:0!important;padding:0!important;box-shadow:none!important}
+.file-preview{display:grid!important;grid-template-columns:repeat(auto-fill,var(--item-width))!important;gap:var(--item-gap,3mm)!important;justify-content:start!important;align-content:start!important;min-height:0!important;padding:0!important;overflow:visible!important;background:white!important}
+.file-preview .print-item{width:var(--item-width)!important;height:var(--item-height)!important;max-height:none!important;aspect-ratio:auto!important;border:0!important;box-shadow:none!important;break-inside:avoid;page-break-inside:avoid}
+.file-preview .print-item img,.file-preview .print-item canvas{width:100%!important;height:100%!important}
+}
 </style>
 </head>
 <body>
@@ -47,93 +67,116 @@ button{border:0;border-radius:10px;padding:11px 15px;font:inherit;font-weight:70
 <a class="service-card" href="#photo"><div class="service-icon">📷</div><strong>Photo Settings</strong><span>Photo upload, crop, size ਅਤੇ print sheet settings</span></a>
 </div>
 </section>
-<main id="maker">
+<main id="documentPrinter" class="file-printer">
 <section class="panel">
-<h1>ਕਾਰਡ ਦੀ ਕਿਸਮ ਚੁਣੋ</h1><p class="sub">ਹਰ ਕਾਰਡ ਦੀ ਕਿਸਮ ਮੁਤਾਬਕ ਵੱਖਰੀਆਂ ਸੈਟਿੰਗਾਂ ਆਉਣਗੀਆਂ।</p>
-<label for="cardType">ਤੁਸੀਂ ਕਿਹੜਾ ਕਾਰਡ ਬਣਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ?</label>
-<select id="cardType">
-<option value="school">School ID Card — ਸਕੂਲ ਵਿਦਿਆਰਥੀ</option>
-<option value="employee">Employee ID Card — ਕਰਮਚਾਰੀ</option>
-<option value="college">College ID Card — ਕਾਲਜ ਵਿਦਿਆਰਥੀ</option>
-<option value="work">Job / Work ID Card — ਵਰਕਰ</option>
-<option value="other">Other ID Card — ਹੋਰ</option>
-</select>
-<p class="sub" id="typeHelp">ਵਿਦਿਆਰਥੀ ਦਾ ਨਾਮ, ਕਲਾਸ, ਰੋਲ ਨੰਬਰ ਅਤੇ ਮਾਪਿਆਂ ਦੀ ਜਾਣਕਾਰੀ ਭਰੋ।</p>
-<label for="org">ਸੰਸਥਾ / ਕੰਪਨੀ ਦਾ ਨਾਮ</label><input id="org" value="YOUR ORGANIZATION" maxlength="55">
-<label for="tagline">Tagline (ਵਿਕਲਪਿਕ)</label><input id="tagline" value="IDENTITY CARD" maxlength="70">
-<div class="grid2"><div><label for="person">ਪੂਰਾ ਨਾਮ</label><input id="person" placeholder="Name"></div><div><label for="role">ਕਲਾਸ</label><input id="role" placeholder="ਜਿਵੇਂ 8ਵੀਂ"></div></div>
-<div class="grid2"><div><label for="idno">ਰੋਲ ਨੰਬਰ</label><input id="idno" placeholder="ਜਿਵੇਂ 25"></div><div><label for="dept">ਸੈਕਸ਼ਨ</label><input id="dept" placeholder="ਜਿਵੇਂ A"></div></div>
-<div class="grid2"><div><label for="phone">ਮਾਪਿਆਂ ਦਾ ਮੋਬਾਈਲ</label><input id="phone" placeholder="ਮੋਬਾਈਲ ਨੰਬਰ"></div><div><label for="valid">ਜਨਮ ਮਿਤੀ</label><input id="valid" placeholder="DD/MM/YYYY"></div></div>
-<label for="address">ਘਰ ਦਾ ਪਤਾ</label><input id="address" placeholder="ਪੂਰਾ ਪਤਾ">
-<label for="photo" id="photo">ਫੋਟੋ ਅੱਪਲੋਡ ਕਰੋ</label><input id="photo" type="file" accept="image/*">
-<label for="logoFile">ਲੋਗੋ ਅੱਪਲੋਡ ਕਰੋ</label><input id="logoFile" type="file" accept="image/*">
-<div class="grid2"><div><label for="accent">ਕਾਰਡ ਦਾ ਰੰਗ</label><input id="accent" type="color" value="#1769aa" style="height:43px;padding:4px"></div><div><label for="cardSize">ਕਾਰਡ ਸਾਈਜ਼</label><select id="cardSize"><option value="85.6,53.98">Standard ID (85.6 × 53.98 mm)</option><option value="90,55">90 × 55 mm</option><option value="custom">Custom</option></select></div></div>
-<div class="grid2"><div><label for="photoFormat">ਫੋਟੋ ਦਾ ਸਾਈਜ਼</label><select id="photoFormat"><option value="3/4">35 × 45 mm — Portrait</option><option value="1/1">2 × 2 inch — Square</option><option value="3/4">3 × 4 cm — Portrait</option><option value="4/5">4 × 5 cm — Portrait</option></select></div><div><label for="photoFit">ਫੋਟੋ Fit</label><select id="photoFit"><option value="cover">Crop to Fill</option><option value="contain">Fit Entire Photo</option></select></div></div>
-<div class="grid2"><div><label for="paperSize">ਪ੍ਰਿੰਟ ਪੇਪਰ</label><select id="paperSize"><option value="A4">A4 Sheet</option><option value="A5">A5 Sheet</option><option value="4x6">4 × 6 inch Photo Paper</option></select></div><div><label for="printCopies">ਇੱਕ ਪੇਜ ਉੱਤੇ ਕਾਰਡ</label><input id="printCopies" type="number" min="1" max="20" value="1"></div></div>
-<div class="grid2" id="customSize" hidden><div><label for="cardWidth">ਚੌੜਾਈ (mm)</label><input id="cardWidth" type="number" min="30" max="150" value="85.6"></div><div><label for="cardHeight">ਉਚਾਈ (mm)</label><input id="cardHeight" type="number" min="20" max="100" value="53.98"></div></div>
-<label for="backText">ਪਿੱਛੇ ਵਾਲੇ ਪਾਸੇ ਦੀ ਜਾਣਕਾਰੀ</label><textarea id="backText" rows="3">If found, please return this card to the issuing organization.</textarea>
-<label for="qrText">QR Code ਵਿੱਚ ਕੀ ਜਾਣਕਾਰੀ ਰੱਖਣੀ ਹੈ? (ਵਿਕਲਪਿਕ)</label><input id="qrText" placeholder="ID number, website, or contact details">
-<div class="actions"><button class="primary" id="printBtn">Print / Save PDF</button><button class="secondary" id="resetBtn" type="button">Reset</button></div>
-<p class="hint">PDF ਲਈ Print / Save PDF ਦਬਾ ਕੇ Print dialog ਵਿੱਚ “Save as PDF” ਚੁਣੋ। ਫੋਟੋ ਅਤੇ ਲੋਗੋ ਤੁਹਾਡੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਹੀ ਵਰਤੇ ਜਾਂਦੇ ਹਨ।</p>
+<h1>ਫਾਈਲ ਅੱਪਲੋਡ ਕਰਕੇ ਸਾਈਜ਼ ਸੈੱਟ ਕਰੋ</h1>
+<p class="sub">ਕੋਈ ਨਵਾਂ ਕਾਰਡ ਨਹੀਂ ਬਣਾਉਣਾ। ਆਪਣੀ ਅਸਲੀ PDF ਜਾਂ ਫੋਟੋ ਅੱਪਲੋਡ ਕਰੋ ਅਤੇ ਪ੍ਰਿੰਟ ਕਰੋ।</p>
+<label for="docCategory">ਕਿਹੜਾ ਦਸਤਾਵੇਜ਼ ਹੈ?</label>
+<select id="docCategory"><option>Aadhaar Card</option><option>PAN Card</option><option>Voter Card</option><option>e-Shram Card</option><option>EPF / UAN</option><option>ਹੋਰ ਦਸਤਾਵੇਜ਼ / ID</option></select>
+<label for="fileUpload">PDF ਜਾਂ ਫੋਟੋ ਫਾਈਲ ਅੱਪਲੋਡ ਕਰੋ</label>
+<input id="fileUpload" type="file" accept="application/pdf,image/*">
+<p class="hint">PDF, JPG, PNG ਅਤੇ WEBP ਫਾਈਲਾਂ ਸਹਾਇਕ ਹਨ। ਫਾਈਲ ਤੁਹਾਡੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਹੀ ਰਹੇਗੀ; ਸਰਵਰ ਉੱਤੇ ਅੱਪਲੋਡ ਨਹੀਂ ਹੋਵੇਗੀ।</p>
+<div class="grid2"><div><label for="sizePreset">ਪ੍ਰਿੰਟ ਸਾਈਜ਼</label><select id="sizePreset"><option value="85.6,54">ATM / PVC Card — 85.6 × 54 mm</option><option value="90,55">90 × 55 mm</option><option value="88, ec">Custom</option><option value="custom">ਆਪਣਾ ਸਾਈਜ਼</option><option value="210,297">A4 — 210 × 297 mm</option><option value="148,210">A5 — 148 × 210 mm</option><option value="102,152">4 × 6 inch — 102 × 152 mm</option></select></div><div><label for="fitMode">ਫਾਈਲ ਕਿਵੇਂ ਫਿੱਟ ਕਰਨੀ ਹੈ?</label><select id="fitMode"><option value="contain">Fit — ਪੂਰੀ ਫਾਈਲ ਦਿਖਾਓ</option><option value="cover">Fill — ਕਿਨਾਰਿਆਂ ਤੋਂ Crop ਹੋ ਸਕਦੀ ਹੈ</option></select></div></div>
+<div class="grid2" id="customDimensions" hidden><div><label for="outWidth">ਚੌੜਾਈ (mm)</label><input id="outWidth" type="number" min="10" max="297" step="0.1" value="85.6"></div><div><label for="outHeight">ਉਚਾਈ (mm)</label><input id="outHeight" type="number" min="10" max="420" step="0.1" value="54"></div></div>
+<div class="grid2"><div><label for="paperChoice">ਪੇਪਰ ਸਾਈਜ਼</label><select id="paperChoice"><option value="A4">A4 Sheet</option><option value="A5">A5 Sheet</option><option value="4x6">4 × 6 Photo Paper</option></select></div><div><label for="copyCount">ਕਾਪੀਆਂ ਦੀ ਗਿਣਤੀ</label><input id="copyCount" type="number" min="1" max="50" value="1"></div></div>
+<div class="grid2"><div><label for="gapSize">ਕਾਪੀਆਂ ਵਿਚਕਾਰ ਖਾਲੀ ਥਾਂ (mm)</label><input id="gapSize" type="number" min="0" max="20" value="3"></div><div><label for="rotateFile">ਘੁੰਮਾਓ</label><select id="rotateFile"><option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></div></div>
+<div class="actions"><button class="primary" id="printFileBtn" type="button" disabled>Print / Save PDF</button><button class="secondary" id="clearFileBtn" type="button">ਫਾਈਲ ਹਟਾਓ</button></div>
+<p class="hint">Print dialog ਵਿੱਚ Actual size / 100% ਚੁਣੋ ਅਤੇ browser headers/footers ਬੰਦ ਰੱਖੋ। ਪ੍ਰਿੰਟਰ ਦੇ margins ਕਰਕੇ ਕਾਗਜ਼ ਉੱਤੇ ਮਾਪ ਥੋੜ੍ਹਾ ਬਦਲ ਸਕਦਾ ਹੈ।</p>
 </section>
 <section class="preview-panel">
-<div class="preview-head"><h2>Live Preview</h2><div class="switch"><button class="active" id="frontTab" type="button">Front Side</button><button id="backTab" type="button">Back Side</button></div></div>
-<div class="stage">
-<article class="id-card" id="card">
-<div class="card-top"><div class="logo" id="logoBox">LOGO</div><div><div class="org" id="pOrg">YOUR ORGANIZATION</div><div class="tagline" id="pTagline">IDENTITY CARD</div></div></div>
-<div class="card-body"><img class="photo" id="pPhoto" alt="ID photo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='320'%3E%3Crect width='100%25' height='100%25' fill='%23eaf0f5'/%3E%3Ccircle cx='120' cy='105' r='48' fill='%23b7c7d6'/%3E%3Cpath d='M35 300c8-75 48-110 85-110s77 35 85 110' fill='%23b7c7d6'/%3E%3C/svg%3E"><div class="details"><div class="person" id="pPerson">YOUR NAME</div><div class="role" id="pRole">Designation</div><div class="meta"><div><b id="pIdLabel">Roll No:</b> <span id="pId">—</span></div><div><b id="pDeptLabel">Section:</b> <span id="pDept">—</span></div><div><b id="pPhoneLabel">Parent Phone:</b> <span id="pPhone">—</span></div><div><b id="pValidLabel">Date of Birth:</b> <span id="pValid">—</span></div></div></div></div>
-<div class="card-foot"><span id="pAddress">Address</span><span class="id-pill">IDENTITY</span></div>
-</article>
-</div>
-<p class="hint">Front ਅਤੇ Back ਦੋਵੇਂ ਪਾਸੇ ਵੇਖੋ। Print ਵੇਲੇ ਦੋਵੇਂ ਪਾਸੇ ਇਕੱਠੇ ਪ੍ਰਿੰਟ ਲਈ Back Side ਵੀ ਚੁਣ ਕੇ ਵੱਖਰੇ ਤੌਰ 'ਤੇ ਪ੍ਰਿੰਟ ਕਰੋ।</p>
+<div class="preview-head"><h2>ਪ੍ਰਿੰਟ Preview</h2><span class="hint" id="fileInfo">ਹਾਲੇ ਕੋਈ ਫਾਈਲ ਨਹੀਂ ਚੁਣੀ</span></div>
+<div id="previewArea" class="file-preview"><div class="empty-preview">📄<br>ਆਪਣੀ PDF ਜਾਂ ਫੋਟੋ ਅੱਪਲੋਡ ਕਰੋ</div></div>
 </section>
 </main>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
 (function(){
 const $=id=>document.getElementById(id);
-const fields=['org','tagline','person','role','idno','dept','phone','valid','address','backText','qrText','accent'];
-let photoUrl='',logoUrl='',showBack=false;
-function text(id,value,fallback){$(id).textContent=value.trim()||fallback}
-function render(){
-text('pOrg',$('org').value,'YOUR ORGANIZATION');text('pTagline',$('tagline').value,'IDENTITY CARD');
-text('pPerson',$('person').value,'YOUR NAME');text('pRole',$('role').value,'Designation');
-text('pId',$('idno').value,'—');text('pDept',$('dept').value,'—');text('pPhone',$('phone').value,'—');
-text('pValid',$('valid').value,'—');text('pAddress',$('address').value,'Address');
-$('card').style.setProperty('--card-accent',$('accent').value);
+const upload=$('fileUpload'),preview=$('previewArea'),printBtn=$('printFileBtn');
+let currentUrl='',fileKind='',pdfDoc=null,renderToken=0;
+if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+function dimensions(){
+const preset=$('sizePreset').value;
+if(preset==='custom')return [Number($('outWidth').value),Number($('outHeight').value)];
+return preset.split(',').map(Number);
 }
-const typeConfigs={
-school:{help:'ਵਿਦਿਆਰਥੀ ਦਾ ਨਾਮ, ਕਲਾਸ, ਰੋਲ ਨੰਬਰ ਅਤੇ ਮਾਪਿਆਂ ਦੀ ਜਾਣਕਾਰੀ ਭਰੋ।',role:'ਕਲਾਸ',rolePh:'ਜਿਵੇਂ 8ਵੀਂ',idno:'ਰੋਲ ਨੰਬਰ',idPh:'ਜਿਵੇਂ 25',dept:'ਸੈਕਸ਼ਨ',deptPh:'ਜਿਵੇਂ A',phone:'ਮਾਪਿਆਂ ਦਾ ਮੋਬਾਈਲ',phonePh:'ਮੋਬਾਈਲ ਨੰਬਰ',valid:'ਜਨਮ ਮਿਤੀ',validPh:'DD/MM/YYYY',address:'ਘਰ ਦਾ ਪਤਾ',addressPh:'ਪੂਰਾ ਪਤਾ',preview:['Roll No:','Section:','Parent Phone:','Date of Birth:'],tag:'SCHOOL STUDENT ID'},
-employee:{help:'ਕਰਮਚਾਰੀ ਦਾ ਨਾਮ, ਅਹੁਦਾ, ਵਿਭਾਗ ਅਤੇ ਸੰਪਰਕ ਵੇਰਵੇ ਭਰੋ।',role:'ਅਹੁਦਾ',rolePh:'ਜਿਵੇਂ Manager',idno:'Employee ID',idPh:'EMP-001',dept:'ਵਿਭਾਗ',deptPh:'ਜਿਵੇਂ Accounts',phone:'ਮੋਬਾਈਲ',phonePh:'ਮੋਬਾਈਲ ਨੰਬਰ',valid:'ਮਿਆਦ / Valid Till',validPh:'DD/MM/YYYY',address:'ਦਫ਼ਤਰ ਦਾ ਪਤਾ',addressPh:'ਕੰਪਨੀ ਦਾ ਪਤਾ',preview:['Employee ID:','Department:','Phone:','Valid Till:'],tag:'EMPLOYEE ID CARD'},
-college:{help:'ਕਾਲਜ ਵਿਦਿਆਰਥੀ ਦਾ ਕੋਰਸ, ਸੈਸ਼ਨ, ਰੋਲ ਨੰਬਰ ਅਤੇ ਸੰਪਰਕ ਭਰੋ।',role:'ਕੋਰਸ / ਕਲਾਸ',rolePh:'ਜਿਵੇਂ B.A. / B.Sc.',idno:'ਰੋਲ ਨੰਬਰ',idPh:'Roll Number',dept:'ਸੈਸ਼ਨ / ਸੈਕਸ਼ਨ',deptPh:'2026–27 / A',phone:'ਸੰਪਰਕ ਨੰਬਰ',phonePh:'ਮੋਬਾਈਲ ਨੰਬਰ',valid:'ਕਾਰਡ ਮਿਆਦ',validPh:'DD/MM/YYYY',address:'ਕਾਲਜ ਦਾ ਪਤਾ',addressPh:'ਕਾਲਜ ਦਾ ਪਤਾ',preview:['Roll No:','Session:','Phone:','Valid Till:'],tag:'COLLEGE STUDENT ID'},
-work:{help:'ਵਰਕਰ ਦਾ ਨਾਮ, ਕੰਮ/ਟਰੇਡ, ਵਰਕਰ ID ਅਤੇ ਕੰਮ ਵਾਲੀ ਥਾਂ ਭਰੋ।',role:'ਕੰਮ / ਅਹੁਦਾ',rolePh:'ਜਿਵੇਂ Electrician',idno:'Worker ID',idPh:'WRK-001',dept:'ਸਾਈਟ / ਵਿਭਾਗ',deptPh:'Work Site',phone:'ਐਮਰਜੈਂਸੀ ਸੰਪਰਕ',phonePh:'ਮੋਬਾਈਲ ਨੰਬਰ',valid:'ਮਿਆਦ / Valid Till',validPh:'DD/MM/YYYY',address:'ਕੰਮ ਵਾਲੀ ਥਾਂ ਦਾ ਪਤਾ',addressPh:'ਸਾਈਟ ਦਾ ਪਤਾ',preview:['Worker ID:','Site / Dept:','Emergency:','Valid Till:'],tag:'WORKER ID CARD'},
-other:{help:'ਆਪਣੀ ਲੋੜ ਮੁਤਾਬਕ ਸੰਸਥਾ, ਅਹੁਦਾ ਅਤੇ ਪਛਾਣ ਦੀ ਜਾਣਕਾਰੀ ਭਰੋ।',role:'ਅਹੁਦਾ / ਕਿਸਮ',rolePh:'Designation',idno:'ID Number',idPh:'ID-001',dept:'ਵਿਭਾਗ',deptPh:'Department',phone:'ਮੋਬਾਈਲ',phonePh:'Phone',valid:'ਮਿਆਦ / Valid Till',validPh:'DD/MM/YYYY',address:'ਪਤਾ',addressPh:'Address',preview:['ID Number:','Department:','Phone:','Valid Till:'],tag:'IDENTITY CARD'}
-};
-function applyCardType(){
-const c=typeConfigs[$('cardType').value];
-$('typeHelp').textContent=c.help;
-[['role',c.role,c.rolePh],['idno',c.idno,c.idPh],['dept',c.dept,c.deptPh],['phone',c.phone,c.phonePh],['valid',c.valid,c.validPh],['address',c.address,'']].forEach(([id,label,ph])=>{document.querySelector('label[for="'+id+'"]').textContent=label;$ (id).placeholder=ph});
-['pIdLabel','pDeptLabel','pPhoneLabel','pValidLabel'].forEach((id,i)=>$(id).textContent=c.preview[i]);
-$('tagline').value=c.tag;render();
+function rotation(){return Number($('rotateFile').value)||0}
+function setPrintVars(){
+const [w,h]=dimensions();
+if(!Number.isFinite(w)||!Number.isFinite(h)||w<10||h<10||w>297||h>420)throw new Error('ਸਾਈਜ਼ 10 ਤੋਂ 297 mm ਚੌੜਾ ਅਤੇ 10 ਤੋਂ 420 mm ਉੱਚਾ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ।');
+document.documentElement.style.setProperty('--item-width',w+'mm');
+document.documentElement.style.setProperty('--item-height',h+'mm');
+document.documentElement.style.setProperty('--item-ratio',(w/h));
+document.documentElement.style.setProperty('--item-gap',(Math.max(0,Math.min(20,Number($('gapSize').value)||0)))+'mm');
+document.documentElement.style.setProperty('--fit-mode',$('fitMode').value);
+const paper=$('paperChoice').value;
+document.documentElement.style.setProperty('--paper-size',paper==='4x6'?'4in 6in':paper);
+return [w,h];
 }
-$('cardType').addEventListener('change',applyCardType);
-fields.forEach(id=>$(id).addEventListener('input',render));
-function imageInput(inputId,kind){$(inputId).addEventListener('change',e=>{const file=e.target.files&&e.target.files[0];if(!file)return;if(!file.type.startsWith('image/'))return alert('ਕਿਰਪਾ ਕਰਕੇ image file ਚੁਣੋ।');const reader=new FileReader();reader.onload=()=>{if(kind==='photo'){photoUrl=reader.result;$('pPhoto').src=photoUrl}else{logoUrl=reader.result;$('logoBox').innerHTML='<img alt="Logo" style="width:100%;height:100%;object-fit:contain" src="'+logoUrl+'">'}};reader.readAsDataURL(file)})}
-imageInput('photo','photo');imageInput('logoFile','logo');
-function side(back){
-showBack=back;$('frontTab').classList.toggle('active',!back);$('backTab').classList.toggle('active',back);
-const card=$('card');
-if(back){card.classList.add('back');card.innerHTML='<div class="card-top"><div class="logo" id="backLogo">ID</div><div><div class="org" id="backOrg"></div><div class="tagline">CARD INFORMATION</div></div></div><div class="back-content"><div class="back-title">IMPORTANT INFORMATION</div><div class="back-text" id="backInfo"></div><div class="qr-row"><div class="back-text" id="backContact"></div><div class="qr" id="qrBox"><div class="qr-placeholder">Optional QR code</div></div></div></div><div class="card-foot"><span>PROPERTY OF ISSUING ORGANIZATION</span><span class="id-pill">PRINTCARD</span></div>';
-$('backOrg').textContent=$('org').value||'YOUR ORGANIZATION';$('backInfo').textContent=$('backText').value;$('backContact').textContent='ID: '+($('idno').value||'—')+'\nPhone: '+($('phone').value||'—')+'\nValid: '+($('valid').value||'—');
-const q=$('qrText').value.trim();if(q&&window.QRCode){$('qrBox').innerHTML='';new QRCode($('qrBox'),{text:q,width:78,height:78,correctLevel:QRCode.CorrectLevel.M})}
-}else{card.classList.remove('back');card.innerHTML='<div class="card-top"><div class="logo" id="logoBox">LOGO</div><div><div class="org" id="pOrg"></div><div class="tagline" id="pTagline"></div></div></div><div class="card-body"><img class="photo" id="pPhoto" alt="ID photo"><div class="details"><div class="person" id="pPerson"></div><div class="role" id="pRole"></div><div class="meta"><div><b id="pIdLabel">ID:</b> <span id="pId"></span></div><div><b id="pDeptLabel">Dept:</b> <span id="pDept"></span></div><div><b id="pPhoneLabel">Phone:</b> <span id="pPhone"></span></div><div><b id="pValidLabel">Valid:</b> <span id="pValid"></span></div></div></div></div><div class="card-foot"><span id="pAddress"></span><span class="id-pill">IDENTITY</span></div>';if(photoUrl)$('pPhoto').src=photoUrl;if(logoUrl)$('logoBox').innerHTML='<img alt="Logo" style="width:100%;height:100%;object-fit:contain" src="'+logoUrl+'">';render()}
+function clearPreview(){preview.innerHTML='<div class="empty-preview">📄<br>ਆਪਣੀ PDF ਜਾਂ ਫੋਟੋ ਅੱਪਲੋਡ ਕਰੋ</div>';printBtn.disabled=true;$('fileInfo').textContent='ਹਾਲੇ ਕੋਈ ਫਾਈਲ ਨਹੀਂ ਚੁਣੀ';}
+function addImagePreview(url){
+const item=document.createElement('div');item.className='print-item';
+const img=document.createElement('img');img.src=url;img.alt='Uploaded document preview';img.style.transform='rotate('+rotation()+'deg)';
+item.appendChild(img);preview.appendChild(item);
 }
-$('frontTab').addEventListener('click',()=>side(false));$('backTab').addEventListener('click',()=>side(true));
-$('backText').addEventListener('input',()=>{if(showBack)side(true)});$('qrText').addEventListener('input',()=>{if(showBack)side(true)});
-$('printBtn').addEventListener('click',()=>{const size=$('cardSize').value;let w=85.6,h=53.98;if(size==='custom'){w=Number($('cardWidth').value);h=Number($('cardHeight').value)}else [w,h]=size.split(',').map(Number);const copies=Math.max(1,Math.min(20,Number($('printCopies').value)||1));if(!Number.isFinite(w)||!Number.isFinite(h)||w<30||h<20||w>150||h>100)return alert('ਕਾਰਡ ਦਾ ਸਹੀ ਸਾਈਜ਼ ਭਰੋ (ਚੌੜਾਈ 30–150 mm, ਉਚਾਈ 20–100 mm)।');document.documentElement.style.setProperty('--print-card-width',w+'mm');document.documentElement.style.setProperty('--print-card-height',h+'mm');const paper=$('paperSize').value;document.documentElement.style.setProperty('--print-page-size',paper==='4x6'?'4in 6in':paper);const stage=document.querySelector('.stage');stage.querySelectorAll('.print-copy').forEach(n=>n.remove());for(let i=1;i<copies;i++){const clone=$('card').cloneNode(true);clone.classList.add('print-copy');stage.appendChild(clone)}window.addEventListener('afterprint',()=>stage.querySelectorAll('.print-copy').forEach(n=>n.remove()),{once:true});window.print()});
-$('cardSize').addEventListener('change',()=>{$('customSize').hidden=$('cardSize').value!=='custom'});$('photoFormat').addEventListener('change',()=>{const v=$('photoFormat').value;$('card').style.setProperty('--photo-ratio',v)});$('photoFit').addEventListener('change',()=>{$('card').style.setProperty('--photo-fit',$('photoFit').value)});
-$('resetBtn').addEventListener('click',()=>{if(!confirm('ਸਾਰੀਆਂ settings reset ਕਰਨੀਆਂ ਹਨ?'))return;fields.forEach(id=>{if(id==='accent')$(id).value='#1769aa';else $(id).value=id==='org'?'YOUR ORGANIZATION':id==='tagline'?'IDENTITY CARD':id==='backText'?'If found, please return this card to the issuing organization.':''});$('photo').value='';$('logoFile').value='';photoUrl='';logoUrl='';$('pPhoto').src='data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="240" height="320"%3E%3Crect width="100%25" height="100%25" fill="%23eaf0f5"/%3E%3C/svg%3E';side(false);render()});
-applyCardType();render();
+async function renderPdf(doc,token){
+preview.innerHTML='';
+const count=doc.numPages;
+for(let n=1;n<=count;n++){
+if(token!==renderToken)return;
+const page=await doc.getPage(n);
+const viewport=page.getViewport({scale:1.6,rotation:rotation()});
+const canvas=document.createElement('canvas');const ctx=canvas.getContext('2d');
+canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);
+await page.render({canvasContext:ctx,viewport:viewport}).promise;
+const item=document.createElement('div');item.className='print-item';item.appendChild(canvas);preview.appendChild(item);
+}
+$('fileInfo').textContent='PDF — '+count+' ਪੇਜ';
+printBtn.disabled=false;
+}
+async function loadFile(file){
+renderToken++;const token=renderToken;
+if(currentUrl)URL.revokeObjectURL(currentUrl);
+currentUrl=URL.createObjectURL(file);pdfDoc=null;fileKind='';
+preview.innerHTML='<div class="empty-preview">ਫਾਈਲ ਲੋਡ ਹੋ ਰਹੀ ਹੈ…</div>';
+$('fileInfo').textContent=file.name;
+try{
+if(file.type==='application/pdf'||file.name.toLowerCase().endsWith('.pdf')){
+if(!window.pdfjsLib)throw new Error('PDF reader load ਨਹੀਂ ਹੋਇਆ। Internet connection ਚੈੱਕ ਕਰੋ।');
+const bytes=new Uint8Array(await file.arrayBuffer());
+const task=pdfjsLib.getDocument({data:bytes});
+pdfDoc=await task.promise;if(token!==renderToken)return;
+fileKind='pdf';await renderPdf(pdfDoc,token);
+}else if(file.type.startsWith('image/')){
+fileKind='image';preview.innerHTML='';addImagePreview(currentUrl);$('fileInfo').textContent=file.name+' — Image';printBtn.disabled=false;
+}else throw new Error('ਸਿਰਫ਼ PDF ਜਾਂ image ਫਾਈਲ ਚੁਣੋ।');
+}catch(e){preview.innerHTML='<div class="empty-preview">ਫਾਈਲ ਨਹੀਂ ਖੁੱਲ੍ਹੀ: '+e.message+'</div>';printBtn.disabled=true}
+}
+upload.addEventListener('change',()=>{const f=upload.files&&upload.files[0];if(f)loadFile(f)});
+$('sizePreset').addEventListener('change',()=>{$('customDimensions').hidden=$('sizePreset').value!=='custom';if(fileKind)refreshPreview()});
+['outWidth','outHeight','fitMode','paperChoice','gapSize','rotateFile','copyCount'].forEach(id=>$(id).addEventListener('change',()=>{if(fileKind)refreshPreview()}));
+async function refreshPreview(){
+if(!fileKind)return;
+try{setPrintVars();if(fileKind==='image'){preview.innerHTML='';addImagePreview(currentUrl)}else await renderPdf(pdfDoc,renderToken)}
+catch(e){alert(e.message)}
+}
+$('printFileBtn').addEventListener('click',async()=>{
+if(!fileKind)return;
+try{
+const [w,h]=setPrintVars();
+const copies=Math.max(1,Math.min(50,Number($('copyCount').value)||1));
+const originals=Array.from(preview.querySelectorAll('.print-item'));
+if(!originals.length)return;
+const pages=originals.map(x=>x.cloneNode(true));
+preview.innerHTML='';
+for(const page of pages){for(let i=0;i<copies;i++)preview.appendChild(page.cloneNode(true))}
+const paper=$('paperChoice').value;
+document.documentElement.style.setProperty('--paper-size',paper==='4x6'?'4in 6in':paper);
+window.print();
+}catch(e){alert(e.message)}
+});
+window.addEventListener('afterprint',()=>{if(fileKind)refreshPreview()});
+$('clearFileBtn').addEventListener('click',()=>{renderToken++;if(currentUrl)URL.revokeObjectURL(currentUrl);currentUrl='';fileKind='';pdfDoc=null;upload.value='';clearPreview()});
 })();
 </script>
 </body></html>
