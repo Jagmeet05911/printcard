@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#102a43">
-<title>PrintCard — ID Card Maker</title>
+<title>PrintCard — File Upload & Print</title>
 <style>
 :root{--ink:#102a43;--blue:#1769aa;--paper:#fff;--muted:#60758a;--line:#d9e2ec;--bg:#f2f6fa}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Noto Sans Gurmukhi",sans-serif}
@@ -54,18 +54,18 @@ main.file-printer{display:block!important;margin:0!important;padding:0!important
 </style>
 </head>
 <body>
-<header><div class="brand">PrintCard <small>ID Card Designer</small></div><div style="font-size:13px;opacity:.9">ਆਪਣਾ ID Card ਬਣਾਓ ਅਤੇ Print ਕਰੋ</div></header>
+<header><div class="brand">PrintCard <small>File Upload & Print</small></div><div style="font-size:13px;opacity:.9">ਅਸਲੀ ਫਾਈਲ ਅੱਪਲੋਡ ਕਰੋ ਅਤੇ ਪ੍ਰਿੰਟ ਕਰੋ</div></header>
 <section class="home" id="home">
 <h1>PrintCard — ਸਾਰੀਆਂ ਸੇਵਾਵਾਂ ਇੱਕ ਥਾਂ</h1>
 <p class="home-intro">ਪਹਿਲਾਂ ਆਪਣੀ ਲੋੜ ਚੁਣੋ, ਫਿਰ ਉਸ ਸੇਵਾ ਦੇ ਵਿਕਲਪ ਖੋਲ੍ਹੋ।</p>
 <div class="service-grid">
-<div class="service-card"><div class="service-icon">🪪</div><strong>Aadhaar Card</strong><span>ਸਰਕਾਰੀ Aadhaar ਸੇਵਾਵਾਂ</span><div class="service-suboptions"><a class="open-print-tool" href="#documentPrinter">ਆਪਣੀ ਫਾਈਲ ਅੱਪਲੋਡ ਕਰਕੇ ਪ੍ਰਿੰਟ ਕਰੋ</a><a href="https://uidai.gov.in/en/aadhaar-online-services" target="_blank" rel="noopener">Aadhaar Services / Download</a><a href="https://myaadhaar.uidai.gov.in/" target="_blank" rel="noopener">My Aadhaar Login & Update</a><a href="https://uidai.gov.in/" target="_blank" rel="noopener">UIDAI Official Website</a></div></div>
-<div class="service-card"><div class="service-icon">💳</div><strong>PAN Card</strong><span>Apply, correction ਅਤੇ e-PAN</span><div class="service-suboptions"><a class="open-print-tool" href="#documentPrinter">ਆਪਣੀ PAN ਫਾਈਲ ਅੱਪਲੋਡ ਕਰਕੇ ਪ੍ਰਿੰਟ ਕਰੋ</a><a href="https://www.incometax.gov.in/iec/foportal/" target="_blank" rel="noopener">Instant e-PAN / Income Tax Portal</a><a href="https://www.incometaxindia.gov.in/tax-services" target="_blank" rel="noopener">PAN Services</a></div></div>
-<div class="service-card"><div class="service-icon">🗳️</div><strong>Voter Card</strong><span>ਚੋਣ ਕਮਿਸ਼ਨ ਦੀਆਂ ਸੇਵਾਵਾਂ</span><div class="service-suboptions"><a class="open-print-tool" href="#documentPrinter">ਆਪਣੀ Voter ਫਾਈਲ ਅੱਪਲੋਡ ਕਰਕੇ ਪ੍ਰਿੰਟ ਕਰੋ</a><a href="https://voters.eci.gov.in/" target="_blank" rel="noopener">New Registration / Correction</a><a href="https://voters.eci.gov.in/" target="_blank" rel="noopener">e-EPIC Download / Status</a></div></div>
-<div class="service-card"><div class="service-icon">👷</div><strong>e-Shram Card</strong><span>Unorganised workers ਲਈ UAN card ਅਤੇ profile services</span><div class="service-suboptions"><a class="open-print-tool" href="#documentPrinter">ਆਪਣਾ e-Shram Front + Back ਅੱਪਲੋਡ ਕਰਕੇ ਪ੍ਰਿੰਟ ਕਰੋ</a><a href="https://register.eshram.gov.in/#/user/self" target="_blank" rel="noopener">New e-Shram Registration</a><a href="https://register.eshram.gov.in/#/user/uan-login" target="_blank" rel="noopener">Already Registered — Login / Download Card</a><a href="https://eshram.gov.in/faqs" target="_blank" rel="noopener">Update Profile / FAQ</a><a href="https://findmycsc.nic.in/csc/" target="_blank" rel="noopener">Find Nearby CSC Centre</a></div></div>
-<div class="service-card"><div class="service-icon">🏦</div><strong>EPF / EPFO</strong><span>PF passbook, UAN, claims ਅਤੇ KYC</span><div class="service-suboptions"><a class="open-print-tool" href="#documentPrinter">ਆਪਣੀ EPF ਫਾਈਲ ਅੱਪਲੋਡ ਕਰਕੇ ਪ੍ਰਿੰਟ ਕਰੋ</a><a href="https://unifiedportal-mem.epfindia.gov.in/memberinterface/" target="_blank" rel="noopener">UAN Member e-SEWA Login</a><a href="https://passbook.epfindia.gov.in/MemberPassBook/login" target="_blank" rel="noopener">PF Passbook / Claim Status</a><a href="https://www.epfindia.gov.in/" target="_blank" rel="noopener">EPFO Official Website</a></div></div>
-<a class="service-card primary-card" href="#documentPrinter"><div class="service-icon">🪪</div><strong>ID / Document Print</strong><span>ਅਸਲੀ ਫਾਈਲ ਅੱਪਲੋਡ ਕਰੋ, ਸਾਈਜ਼ ਸੈੱਟ ਕਰੋ ਅਤੇ ਪ੍ਰਿੰਟ ਕਰੋ</span></a>
-<a class="service-card" href="#documentPrinter"><div class="service-icon">📷</div><strong>Photo / File Print</strong><span>ਫੋਟੋ ਜਾਂ PDF ਦਾ ਸਾਈਜ਼ ਅਤੇ ਪ੍ਰਿੰਟ ਸੈੱਟ ਕਰੋ</span></a>
+<a class="service-card print-category primary-card" data-category="Aadhaar Card" href="#documentPrinter"><div class="service-icon">🪪</div><strong>Aadhaar Print</strong><span>ਅਸਲੀ Aadhaar PDF / ਫੋਟੋ ਅੱਪਲੋਡ ਕਰੋ ਅਤੇ ਪ੍ਰਿੰਟ ਕਰੋ</span></a>
+<a class="service-card print-category" data-category="PAN Card" href="#documentPrinter"><div class="service-icon">💳</div><strong>PAN Card Print</strong><span>ਅਸਲੀ PAN ਫਾਈਲ ਦਾ ਸਾਈਜ਼ ਸੈੱਟ ਕਰਕੇ ਪ੍ਰਿੰਟ ਕਰੋ</span></a>
+<a class="service-card print-category" data-category="Voter Card" href="#documentPrinter"><div class="service-icon">🗳️</div><strong>Voter Card Print</strong><span>ਅਸਲੀ Voter ਫਾਈਲ ਅੱਪਲੋਡ ਕਰਕੇ ਪ੍ਰਿੰਟ ਕਰੋ</span></a>
+<a class="service-card print-category" data-category="e-Shram Card" href="#documentPrinter"><div class="service-icon">👷</div><strong>e-Shram Card Print</strong><span>Front ਅਤੇ Back ਦੋਵੇਂ ਪਾਸੇ ਸੈੱਟ ਕਰਕੇ ਪ੍ਰਿੰਟ ਕਰੋ</span></a>
+<a class="service-card print-category" data-category="EPF / UAN" href="#documentPrinter"><div class="service-icon">🏦</div><strong>EPF / UAN Print</strong><span>ਅਸਲੀ PF / UAN ਦਸਤਾਵੇਜ਼ ਪ੍ਰਿੰਟ ਕਰੋ</span></a>
+<a class="service-card print-category" data-category="ਹੋਰ ਦਸਤਾਵੇਜ਼ / ID" href="#documentPrinter"><div class="service-icon">📄</div><strong>Other Document Print</strong><span>ਕੋਈ ਵੀ ਅਸਲੀ PDF ਜਾਂ ਫੋਟੋ ਪ੍ਰਿੰਟ ਕਰੋ</span></a>
+<a class="service-card print-category" data-category="ਹੋਰ ਦਸਤਾਵੇਜ਼ / ID" href="#documentPrinter"><div class="service-icon">📷</div><strong>Photo Print</strong><span>ਫੋਟੋ ਦਾ ਸਾਈਜ਼ ਅਤੇ Crop ਸੈੱਟ ਕਰੋ</span></a>
 </div>
 </section>
 <main id="documentPrinter" class="file-printer">
@@ -74,9 +74,13 @@ main.file-printer{display:block!important;margin:0!important;padding:0!important
 <p class="sub">ਕੋਈ ਨਵਾਂ ਕਾਰਡ ਨਹੀਂ ਬਣਾਉਣਾ। ਆਪਣੀ ਅਸਲੀ PDF ਜਾਂ ਫੋਟੋ ਅੱਪਲੋਡ ਕਰੋ ਅਤੇ ਪ੍ਰਿੰਟ ਕਰੋ।</p>
 <label for="docCategory">ਕਿਹੜਾ ਦਸਤਾਵੇਜ਼ ਹੈ?</label>
 <select id="docCategory"><option>Aadhaar Card</option><option>PAN Card</option><option>Voter Card</option><option>e-Shram Card</option><option>EPF / UAN</option><option>ਹੋਰ ਦਸਤਾਵੇਜ਼ / ID</option></select>
-<label for="fileUpload">PDF ਜਾਂ ਫੋਟੋ ਫਾਈਲ ਅੱਪਲੋਡ ਕਰੋ</label>
+<label for="frontUpload">Front Side — ਅੱਗੇ ਵਾਲੀ ਫੋਟੋ</label>
+<input id="frontUpload" type="file" accept="image/*,application/pdf">
+<label for="backUpload">Back Side — ਪਿੱਛੇ ਵਾਲੀ ਫੋਟੋ</label>
+<input id="backUpload" type="file" accept="image/*">
+<label for="fileUpload">ਜਾਂ PDF / ਹੋਰ ਫੋਟੋ ਫਾਈਲਾਂ ਇਕੱਠੀਆਂ ਅੱਪਲੋਡ ਕਰੋ</label>
 <input id="fileUpload" type="file" accept="application/pdf,image/*" multiple>
-<p class="hint">PDF, JPG, PNG ਅਤੇ WEBP ਫਾਈਲਾਂ ਸਹਾਇਕ ਹਨ। Front ਅਤੇ Back ਦੀਆਂ ਦੋਵੇਂ ਫੋਟੋਆਂ ਇਕੱਠੀਆਂ ਚੁਣ ਸਕਦੇ ਹੋ। PDF ਦੇ ਸਾਰੇ ਪੇਜ ਵੀ ਆਉਣਗੇ। ਫਾਈਲ ਤੁਹਾਡੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਹੀ ਰਹੇਗੀ।</p>
+<p class="hint">e-Shram ਵਰਗੇ ਦੋ-ਪਾਸੇ ਵਾਲੇ ਕਾਰਡ ਲਈ Front ਅਤੇ Back ਵੱਖ-ਵੱਖ ਚੁਣੋ। ਇੱਕੋ ਫਰੰਟ ਫੋਟੋ ਵਿੱਚ ਬੈਕ ਆਪਣੇ ਆਪ ਨਹੀਂ ਆ ਸਕਦਾ। PDF ਚੁਣਨ ਨਾਲ ਉਸਦੇ ਸਾਰੇ ਪੇਜ ਆਉਣਗੇ। JPG, PNG ਅਤੇ WEBP ਵੀ ਸਹਾਇਕ ਹਨ। ਫਾਈਲ ਤੁਹਾਡੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਹੀ ਰਹੇਗੀ।</p>
 <div class="grid2"><div><label for="sizePreset">ਪ੍ਰਿੰਟ ਸਾਈਜ਼</label><select id="sizePreset"><option value="85.6,54">ATM / PVC Card — 85.6 × 54 mm</option><option value="90,55">90 × 55 mm</option><option value="custom">ਆਪਣਾ ਸਾਈਜ਼</option></select></div><div><label for="fitMode">ਫਾਈਲ ਕਿਵੇਂ ਫਿੱਟ ਕਰਨੀ ਹੈ?</label><select id="fitMode"><option value="contain">Fit — ਪੂਰੀ ਫਾਈਲ ਦਿਖਾਓ</option><option value="cover">Fill — ਕਿਨਾਰਿਆਂ ਤੋਂ Crop ਹੋ ਸਕਦੀ ਹੈ</option></select></div></div>
 <div class="grid2" id="customDimensions" hidden><div><label for="outWidth">ਚੌੜਾਈ (mm)</label><input id="outWidth" type="number" min="10" max="297" step="0.1" value="85.6"></div><div><label for="outHeight">ਉਚਾਈ (mm)</label><input id="outHeight" type="number" min="10" max="420" step="0.1" value="54"></div></div>
 <div class="grid2"><div><label for="cropZoom">Crop / Zoom</label><input id="cropZoom" type="range" min="1" max="3" step="0.05" value="1"></div><div><label for="cropX">Crop ਖੱਬੇ / ਸੱਜੇ</label><input id="cropX" type="range" min="0" max="100" value="50"></div></div><label for="cropY">Crop ਉੱਪਰ / ਹੇਠਾਂ</label><input id="cropY" type="range" min="0" max="100" value="50">
@@ -94,7 +98,7 @@ main.file-printer{display:block!important;margin:0!important;padding:0!important
 <script>
 (function(){
 const $=id=>document.getElementById(id);
-const upload=$('fileUpload'),preview=$('previewArea'),printBtn=$('printFileBtn');
+const upload=$('fileUpload'),frontUpload=$('frontUpload'),backUpload=$('backUpload'),preview=$('previewArea'),printBtn=$('printFileBtn');
 let currentItems=[],renderToken=0;
 if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 function dimensions(){
@@ -126,7 +130,7 @@ async function loadFiles(files){
   for(let fi=0;fi<files.length;fi++){
    if(token!==renderToken)return;
    const file=files[fi],isPdf=file.type==='application/pdf'||file.name.toLowerCase().endsWith('.pdf');
-   const label=files.length>1?(fi===0?'Front':fi===1?'Back':'File '+(fi+1)):file.name;
+   const label=file.__printLabel||(files.length>1?(fi===0?'Front':fi===1?'Back':'File '+(fi+1)):file.name);
    if(isPdf){
     if(!window.pdfjsLib)throw new Error('PDF reader load ਨਹੀਂ ਹੋਇਆ। Internet connection ਚੈੱਕ ਕਰੋ।');
     const task=pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer())});
@@ -156,10 +160,16 @@ function drawPreview(){
   const cap=document.createElement('div');cap.className='page-caption';cap.textContent=entry.label;preview.lastElementChild.appendChild(cap);
  });
 }
-upload.addEventListener('change',()=>loadFiles(Array.from(upload.files||[])));
-document.querySelectorAll('.open-print-tool').forEach(a=>a.addEventListener('click',()=>{
- const label=a.closest('.service-card').querySelector('strong').textContent;
- $('docCategory').value=label.includes('Aadhaar')?'Aadhaar Card':label.includes('PAN')?'PAN Card':label.includes('Voter')?'Voter Card':label.includes('Shram')?'e-Shram Card':label.includes('EPF')?'EPF / UAN':'ਹੋਰ ਦਸਤਾਵੇਜ਼ / ID';
+function collectSelectedFiles(){
+ const list=[];
+ if(frontUpload.files[0]){const f=frontUpload.files[0];Object.defineProperty(f,'__printLabel',{value:'Front Side'});list.push(f)}
+ if(backUpload.files[0]){const f=backUpload.files[0];Object.defineProperty(f,'__printLabel',{value:'Back Side'});list.push(f)}
+ list.push(...Array.from(upload.files||[]));
+ return list;
+}
+[upload,frontUpload,backUpload].forEach(el=>el.addEventListener('change',()=>loadFiles(collectSelectedFiles())));
+document.querySelectorAll('.print-category').forEach(a=>a.addEventListener('click',()=>{
+ $('docCategory').value=a.dataset.category||'ਹੋਰ ਦਸਤਾਵੇਜ਼ / ID';
 }));
 $('sizePreset').addEventListener('change',()=>{$('customDimensions').hidden=$('sizePreset').value!=='custom';if(currentItems.length)refreshPreview()});
 ['outWidth','outHeight','fitMode','paperChoice','gapSize','rotateFile','copyCount','cropZoom','cropX','cropY'].forEach(id=>$(id).addEventListener('input',()=>{if(currentItems.length)refreshPreview()}));
@@ -175,7 +185,7 @@ $('printFileBtn').addEventListener('click',()=>{
  }catch(e){alert(e.message)}
 });
 window.addEventListener('afterprint',()=>{if(currentItems.length)refreshPreview()});
-$('clearFileBtn').addEventListener('click',()=>{renderToken++;currentItems.forEach(x=>{if(x.url)URL.revokeObjectURL(x.url)});currentItems=[];upload.value='';empty()});
+$('clearFileBtn').addEventListener('click',()=>{renderToken++;currentItems.forEach(x=>{if(x.url)URL.revokeObjectURL(x.url)});currentItems=[];upload.value='';frontUpload.value='';backUpload.value='';empty()});
 empty();
 })();
 </script>
