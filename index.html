@@ -51,6 +51,7 @@ main.file-printer{display:block!important;margin:0!important;padding:0!important
 .file-preview .print-item{width:var(--item-width)!important;height:var(--item-height)!important;max-height:none!important;aspect-ratio:auto!important;border:0!important;box-shadow:none!important;break-inside:avoid;page-break-inside:avoid}
 .file-preview .print-item img,.file-preview .print-item canvas{width:100%!important;height:100%!important}
 }
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -68,7 +69,7 @@ main.file-printer{display:block!important;margin:0!important;padding:0!important
 <a class="service-card print-category" data-category="ਹੋਰ ਦਸਤਾਵੇਜ਼ / ID" href="#documentPrinter"><div class="service-icon">📷</div><strong>Photo Print</strong><span>ਫੋਟੋ ਦਾ ਸਾਈਜ਼ ਅਤੇ Crop ਸੈੱਟ ਕਰੋ</span></a>
 </div>
 </section>
-<main id="documentPrinter" class="file-printer">
+<main id="documentPrinter" class="file-printer" hidden>
 <section class="panel">
 <h1>ਫਾਈਲ ਅੱਪਲੋਡ ਕਰਕੇ ਸਾਈਜ਼ ਸੈੱਟ ਕਰੋ</h1>
 <p class="sub">ਕੋਈ ਨਵਾਂ ਕਾਰਡ ਨਹੀਂ ਬਣਾਉਣਾ। ਆਪਣੀ ਅਸਲੀ PDF ਜਾਂ ਫੋਟੋ ਅੱਪਲੋਡ ਕਰੋ ਅਤੇ ਪ੍ਰਿੰਟ ਕਰੋ।</p>
@@ -180,9 +181,12 @@ function updateSideOptions(){
 }
 $('docCategory').addEventListener('change',updateSideOptions);
 updateSideOptions();
-document.querySelectorAll('.print-category').forEach(a=>a.addEventListener('click',()=>{
+document.querySelectorAll('.print-category').forEach(a=>a.addEventListener('click',event=>{
+ event.preventDefault();
  $('docCategory').value=a.dataset.category||'ਹੋਰ ਦਸਤਾਵੇਜ਼ / ID';
  updateSideOptions();
+ $('documentPrinter').hidden=false;
+ $('documentPrinter').scrollIntoView({behavior:'smooth',block:'start'});
 }));
 $('sizePreset').addEventListener('change',()=>{$('customDimensions').hidden=$('sizePreset').value!=='custom';if(currentItems.length)refreshPreview()});
 ['outWidth','outHeight','fitMode','paperChoice','gapSize','rotateFile','copyCount','cropZoom','cropX','cropY'].forEach(id=>$(id).addEventListener('input',()=>{if(currentItems.length)refreshPreview()}));
