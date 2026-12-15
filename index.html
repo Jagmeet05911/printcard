@@ -58,13 +58,13 @@ main.file-printer{display:block!important;margin:0!important;padding:0!important
 <h1>PrintCard — ਸਾਰੀਆਂ ਸੇਵਾਵਾਂ ਇੱਕ ਥਾਂ</h1>
 <p class="home-intro">ਪਹਿਲਾਂ ਆਪਣੀ ਲੋੜ ਚੁਣੋ, ਫਿਰ ਉਸ ਸੇਵਾ ਦੇ ਵਿਕਲਪ ਖੋਲ੍ਹੋ।</p>
 <div class="service-grid">
-<div class="service-card"><div class="service-icon">🪪</div><strong>Aadhaar Card</strong><span>ਸਰਕਾਰੀ Aadhaar ਸੇਵਾਵਾਂ</span><div class="service-suboptions"><a href="https://uidai.gov.in/en/aadhaar-online-services" target="_blank" rel="noopener">Aadhaar Services / Download</a><a href="https://myaadhaar.uidai.gov.in/" target="_blank" rel="noopener">My Aadhaar Login & Update</a><a href="https://uidai.gov.in/" target="_blank" rel="noopener">UIDAI Official Website</a></div></div>
+<div class="service-card"><div class="service-icon">🪪</div><strong>Aadhaar Card</strong><span>ਸਰਕਾਰੀ Aadhaar ਸੇਵਾਵਾਂ</span><div class="service-suboptions"><a class="open-print-tool" href="#documentPrinter">ਆਪਣੀ ਫਾਈਲ ਅੱਪਲੋਡ ਕਰਕੇ ਪ੍ਰਿੰਟ ਕਰੋ</a><a href="https://uidai.gov.in/en/aadhaar-online-services" target="_blank" rel="noopener">Aadhaar Services / Download</a><a href="https://myaadhaar.uidai.gov.in/" target="_blank" rel="noopener">My Aadhaar Login & Update</a><a href="https://uidai.gov.in/" target="_blank" rel="noopener">UIDAI Official Website</a></div></div>
 <div class="service-card"><div class="service-icon">💳</div><strong>PAN Card</strong><span>Apply, correction ਅਤੇ e-PAN</span><div class="service-suboptions"><a href="https://www.incometax.gov.in/iec/foportal/" target="_blank" rel="noopener">Instant e-PAN / Income Tax Portal</a><a href="https://www.incometaxindia.gov.in/tax-services" target="_blank" rel="noopener">PAN Services</a></div></div>
 <div class="service-card"><div class="service-icon">🗳️</div><strong>Voter Card</strong><span>ਚੋਣ ਕਮਿਸ਼ਨ ਦੀਆਂ ਸੇਵਾਵਾਂ</span><div class="service-suboptions"><a href="https://voters.eci.gov.in/" target="_blank" rel="noopener">New Registration / Correction</a><a href="https://voters.eci.gov.in/" target="_blank" rel="noopener">e-EPIC Download / Status</a></div></div>
 <div class="service-card"><div class="service-icon">👷</div><strong>e-Shram Card</strong><span>Unorganised workers ਲਈ UAN card ਅਤੇ profile services</span><div class="service-suboptions"><a href="https://register.eshram.gov.in/#/user/self" target="_blank" rel="noopener">New e-Shram Registration</a><a href="https://register.eshram.gov.in/#/user/uan-login" target="_blank" rel="noopener">Already Registered — Login / Download Card</a><a href="https://eshram.gov.in/faqs" target="_blank" rel="noopener">Update Profile / FAQ</a><a href="https://findmycsc.nic.in/csc/" target="_blank" rel="noopener">Find Nearby CSC Centre</a></div></div>
 <div class="service-card"><div class="service-icon">🏦</div><strong>EPF / EPFO</strong><span>PF passbook, UAN, claims ਅਤੇ KYC</span><div class="service-suboptions"><a href="https://unifiedportal-mem.epfindia.gov.in/memberinterface/" target="_blank" rel="noopener">UAN Member e-SEWA Login</a><a href="https://passbook.epfindia.gov.in/MemberPassBook/login" target="_blank" rel="noopener">PF Passbook / Claim Status</a><a href="https://www.epfindia.gov.in/" target="_blank" rel="noopener">EPFO Official Website</a></div></div>
-<a class="service-card primary-card" href="#maker"><div class="service-icon">🪪</div><strong>ID Card Maker</strong><span>School, College, Employee, Job/Work ਅਤੇ Other ID</span></a>
-<a class="service-card" href="#photo"><div class="service-icon">📷</div><strong>Photo Settings</strong><span>Photo upload, crop, size ਅਤੇ print sheet settings</span></a>
+<a class="service-card primary-card" href="#documentPrinter"><div class="service-icon">🪪</div><strong>ID / Document Print</strong><span>ਅਸਲੀ ਫਾਈਲ ਅੱਪਲੋਡ ਕਰੋ, ਸਾਈਜ਼ ਸੈੱਟ ਕਰੋ ਅਤੇ ਪ੍ਰਿੰਟ ਕਰੋ</span></a>
+<a class="service-card" href="#documentPrinter"><div class="service-icon">📷</div><strong>Photo / File Print</strong><span>ਫੋਟੋ ਜਾਂ PDF ਦਾ ਸਾਈਜ਼ ਅਤੇ ਪ੍ਰਿੰਟ ਸੈੱਟ ਕਰੋ</span></a>
 </div>
 </section>
 <main id="documentPrinter" class="file-printer">
@@ -76,7 +76,7 @@ main.file-printer{display:block!important;margin:0!important;padding:0!important
 <label for="fileUpload">PDF ਜਾਂ ਫੋਟੋ ਫਾਈਲ ਅੱਪਲੋਡ ਕਰੋ</label>
 <input id="fileUpload" type="file" accept="application/pdf,image/*">
 <p class="hint">PDF, JPG, PNG ਅਤੇ WEBP ਫਾਈਲਾਂ ਸਹਾਇਕ ਹਨ। ਫਾਈਲ ਤੁਹਾਡੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਹੀ ਰਹੇਗੀ; ਸਰਵਰ ਉੱਤੇ ਅੱਪਲੋਡ ਨਹੀਂ ਹੋਵੇਗੀ।</p>
-<div class="grid2"><div><label for="sizePreset">ਪ੍ਰਿੰਟ ਸਾਈਜ਼</label><select id="sizePreset"><option value="85.6,54">ATM / PVC Card — 85.6 × 54 mm</option><option value="90,55">90 × 55 mm</option><option value="88, ec">Custom</option><option value="custom">ਆਪਣਾ ਸਾਈਜ਼</option><option value="210,297">A4 — 210 × 297 mm</option><option value="148,210">A5 — 148 × 210 mm</option><option value="102,152">4 × 6 inch — 102 × 152 mm</option></select></div><div><label for="fitMode">ਫਾਈਲ ਕਿਵੇਂ ਫਿੱਟ ਕਰਨੀ ਹੈ?</label><select id="fitMode"><option value="contain">Fit — ਪੂਰੀ ਫਾਈਲ ਦਿਖਾਓ</option><option value="cover">Fill — ਕਿਨਾਰਿਆਂ ਤੋਂ Crop ਹੋ ਸਕਦੀ ਹੈ</option></select></div></div>
+<div class="grid2"><div><label for="sizePreset">ਪ੍ਰਿੰਟ ਸਾਈਜ਼</label><select id="sizePreset"><option value="85.6,54">ATM / PVC Card — 85.6 × 54 mm</option><option value="90,55">90 × 55 mm</option><option value="custom">ਆਪਣਾ ਸਾਈਜ਼</option></select></div><div><label for="fitMode">ਫਾਈਲ ਕਿਵੇਂ ਫਿੱਟ ਕਰਨੀ ਹੈ?</label><select id="fitMode"><option value="contain">Fit — ਪੂਰੀ ਫਾਈਲ ਦਿਖਾਓ</option><option value="cover">Fill — ਕਿਨਾਰਿਆਂ ਤੋਂ Crop ਹੋ ਸਕਦੀ ਹੈ</option></select></div></div>
 <div class="grid2" id="customDimensions" hidden><div><label for="outWidth">ਚੌੜਾਈ (mm)</label><input id="outWidth" type="number" min="10" max="297" step="0.1" value="85.6"></div><div><label for="outHeight">ਉਚਾਈ (mm)</label><input id="outHeight" type="number" min="10" max="420" step="0.1" value="54"></div></div>
 <div class="grid2"><div><label for="paperChoice">ਪੇਪਰ ਸਾਈਜ਼</label><select id="paperChoice"><option value="A4">A4 Sheet</option><option value="A5">A5 Sheet</option><option value="4x6">4 × 6 Photo Paper</option></select></div><div><label for="copyCount">ਕਾਪੀਆਂ ਦੀ ਗਿਣਤੀ</label><input id="copyCount" type="number" min="1" max="50" value="1"></div></div>
 <div class="grid2"><div><label for="gapSize">ਕਾਪੀਆਂ ਵਿਚਕਾਰ ਖਾਲੀ ਥਾਂ (mm)</label><input id="gapSize" type="number" min="0" max="20" value="3"></div><div><label for="rotateFile">ਘੁੰਮਾਓ</label><select id="rotateFile"><option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></div></div>
@@ -153,6 +153,7 @@ fileKind='image';preview.innerHTML='';addImagePreview(currentUrl);$('fileInfo').
 }catch(e){preview.innerHTML='<div class="empty-preview">ਫਾਈਲ ਨਹੀਂ ਖੁੱਲ੍ਹੀ: '+e.message+'</div>';printBtn.disabled=true}
 }
 upload.addEventListener('change',()=>{const f=upload.files&&upload.files[0];if(f)loadFile(f)});
+document.querySelectorAll('.open-print-tool').forEach(a=>a.addEventListener('click',()=>{const label=a.closest('.service-card').querySelector('strong').textContent;$('docCategory').value=label.includes('Aadhaar')?'Aadhaar Card':label.includes('PAN')?'PAN Card':label.includes('Voter')?'Voter Card':label.includes('Shram')?'e-Shram Card':label.includes('EPF')?'EPF / UAN':'ਹੋਰ ਦਸਤਾਵੇਜ਼ / ID'}));
 $('sizePreset').addEventListener('change',()=>{$('customDimensions').hidden=$('sizePreset').value!=='custom';if(fileKind)refreshPreview()});
 ['outWidth','outHeight','fitMode','paperChoice','gapSize','rotateFile','copyCount'].forEach(id=>$(id).addEventListener('change',()=>{if(fileKind)refreshPreview()}));
 async function refreshPreview(){
@@ -167,7 +168,7 @@ const [w,h]=setPrintVars();
 const copies=Math.max(1,Math.min(50,Number($('copyCount').value)||1));
 const originals=Array.from(preview.querySelectorAll('.print-item'));
 if(!originals.length)return;
-const pages=originals.map(x=>x.cloneNode(true));
+const pages=originals.map(x=>{const copy=x.cloneNode(true);const sourceCanvas=x.querySelector('canvas');if(sourceCanvas){const img=document.createElement('img');img.src=sourceCanvas.toDataURL('image/png');img.alt='PDF page';copy.replaceChildren(img)}return copy});
 preview.innerHTML='';
 for(const page of pages){for(let i=0;i<copies;i++)preview.appendChild(page.cloneNode(true))}
 const paper=$('paperChoice').value;
