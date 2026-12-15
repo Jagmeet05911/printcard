@@ -35,13 +35,22 @@ button{border:0;border-radius:10px;padding:11px 15px;font:inherit;font-weight:70
 <header><div class="brand">PrintCard <small>ID Card Designer</small></div><div style="font-size:13px;opacity:.9">ਆਪਣਾ ID Card ਬਣਾਓ ਅਤੇ Print ਕਰੋ</div></header>
 <main>
 <section class="panel">
-<h1>ID Card Settings</h1><p class="sub">ਵੇਰਵੇ ਭਰੋ — Preview ਆਪਣੇ ਆਪ ਬਦਲਦਾ ਰਹੇਗਾ।</p>
+<h1>ਕਾਰਡ ਦੀ ਕਿਸਮ ਚੁਣੋ</h1><p class="sub">ਹਰ ਕਾਰਡ ਦੀ ਕਿਸਮ ਮੁਤਾਬਕ ਵੱਖਰੀਆਂ ਸੈਟਿੰਗਾਂ ਆਉਣਗੀਆਂ।</p>
+<label for="cardType">ਤੁਸੀਂ ਕਿਹੜਾ ਕਾਰਡ ਬਣਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ?</label>
+<select id="cardType">
+<option value="school">School ID Card — ਸਕੂਲ ਵਿਦਿਆਰਥੀ</option>
+<option value="employee">Employee ID Card — ਕਰਮਚਾਰੀ</option>
+<option value="college">College ID Card — ਕਾਲਜ ਵਿਦਿਆਰਥੀ</option>
+<option value="work">Job / Work ID Card — ਵਰਕਰ</option>
+<option value="other">Other ID Card — ਹੋਰ</option>
+</select>
+<p class="sub" id="typeHelp">ਵਿਦਿਆਰਥੀ ਦਾ ਨਾਮ, ਕਲਾਸ, ਰੋਲ ਨੰਬਰ ਅਤੇ ਮਾਪਿਆਂ ਦੀ ਜਾਣਕਾਰੀ ਭਰੋ।</p>
 <label for="org">ਸੰਸਥਾ / ਕੰਪਨੀ ਦਾ ਨਾਮ</label><input id="org" value="YOUR ORGANIZATION" maxlength="55">
 <label for="tagline">Tagline (ਵਿਕਲਪਿਕ)</label><input id="tagline" value="IDENTITY CARD" maxlength="70">
-<div class="grid2"><div><label for="person">ਪੂਰਾ ਨਾਮ</label><input id="person" placeholder="Name"></div><div><label for="role">ਅਹੁਦਾ / ਕਲਾਸ</label><input id="role" placeholder="Designation"></div></div>
-<div class="grid2"><div><label for="idno">ID Number</label><input id="idno" placeholder="PC-001"></div><div><label for="dept">ਵਿਭਾਗ</label><input id="dept" placeholder="Department"></div></div>
-<div class="grid2"><div><label for="phone">ਮੋਬਾਈਲ</label><input id="phone" placeholder="Phone"></div><div><label for="valid">Valid Till</label><input id="valid" placeholder="DD/MM/YYYY"></div></div>
-<label for="address">ਪਤਾ</label><input id="address" placeholder="Address">
+<div class="grid2"><div><label for="person">ਪੂਰਾ ਨਾਮ</label><input id="person" placeholder="Name"></div><div><label for="role">ਕਲਾਸ</label><input id="role" placeholder="ਜਿਵੇਂ 8ਵੀਂ"></div></div>
+<div class="grid2"><div><label for="idno">ਰੋਲ ਨੰਬਰ</label><input id="idno" placeholder="ਜਿਵੇਂ 25"></div><div><label for="dept">ਸੈਕਸ਼ਨ</label><input id="dept" placeholder="ਜਿਵੇਂ A"></div></div>
+<div class="grid2"><div><label for="phone">ਮਾਪਿਆਂ ਦਾ ਮੋਬਾਈਲ</label><input id="phone" placeholder="ਮੋਬਾਈਲ ਨੰਬਰ"></div><div><label for="valid">ਜਨਮ ਮਿਤੀ</label><input id="valid" placeholder="DD/MM/YYYY"></div></div>
+<label for="address">ਘਰ ਦਾ ਪਤਾ</label><input id="address" placeholder="ਪੂਰਾ ਪਤਾ">
 <label for="photo">ਫੋਟੋ ਅੱਪਲੋਡ ਕਰੋ</label><input id="photo" type="file" accept="image/*">
 <label for="logoFile">ਲੋਗੋ ਅੱਪਲੋਡ ਕਰੋ</label><input id="logoFile" type="file" accept="image/*">
 <div class="grid2"><div><label for="accent">ਕਾਰਡ ਦਾ ਰੰਗ</label><input id="accent" type="color" value="#1769aa" style="height:43px;padding:4px"></div><div><label for="cardSize">ਕਾਰਡ ਸਾਈਜ਼</label><select id="cardSize"><option value="85.6,53.98">Standard ID (85.6 × 53.98 mm)</option><option value="90,55">90 × 55 mm</option><option value="custom">Custom</option></select></div></div>
@@ -56,7 +65,7 @@ button{border:0;border-radius:10px;padding:11px 15px;font:inherit;font-weight:70
 <div class="stage">
 <article class="id-card" id="card">
 <div class="card-top"><div class="logo" id="logoBox">LOGO</div><div><div class="org" id="pOrg">YOUR ORGANIZATION</div><div class="tagline" id="pTagline">IDENTITY CARD</div></div></div>
-<div class="card-body"><img class="photo" id="pPhoto" alt="ID photo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='320'%3E%3Crect width='100%25' height='100%25' fill='%23eaf0f5'/%3E%3Ccircle cx='120' cy='105' r='48' fill='%23b7c7d6'/%3E%3Cpath d='M35 300c8-75 48-110 85-110s77 35 85 110' fill='%23b7c7d6'/%3E%3C/svg%3E"><div class="details"><div class="person" id="pPerson">YOUR NAME</div><div class="role" id="pRole">Designation</div><div class="meta"><div><b>ID:</b> <span id="pId">PC-001</span></div><div><b>Dept:</b> <span id="pDept">—</span></div><div><b>Phone:</b> <span id="pPhone">—</span></div><div><b>Valid:</b> <span id="pValid">—</span></div></div></div></div>
+<div class="card-body"><img class="photo" id="pPhoto" alt="ID photo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='320'%3E%3Crect width='100%25' height='100%25' fill='%23eaf0f5'/%3E%3Ccircle cx='120' cy='105' r='48' fill='%23b7c7d6'/%3E%3Cpath d='M35 300c8-75 48-110 85-110s77 35 85 110' fill='%23b7c7d6'/%3E%3C/svg%3E"><div class="details"><div class="person" id="pPerson">YOUR NAME</div><div class="role" id="pRole">Designation</div><div class="meta"><div><b id="pIdLabel">Roll No:</b> <span id="pId">—</span></div><div><b id="pDeptLabel">Section:</b> <span id="pDept">—</span></div><div><b id="pPhoneLabel">Parent Phone:</b> <span id="pPhone">—</span></div><div><b id="pValidLabel">Date of Birth:</b> <span id="pValid">—</span></div></div></div></div>
 <div class="card-foot"><span id="pAddress">Address</span><span class="id-pill">IDENTITY</span></div>
 </article>
 </div>
@@ -77,6 +86,21 @@ text('pId',$('idno').value,'—');text('pDept',$('dept').value,'—');text('pPho
 text('pValid',$('valid').value,'—');text('pAddress',$('address').value,'Address');
 $('card').style.setProperty('--card-accent',$('accent').value);
 }
+const typeConfigs={
+school:{help:'ਵਿਦਿਆਰਥੀ ਦਾ ਨਾਮ, ਕਲਾਸ, ਰੋਲ ਨੰਬਰ ਅਤੇ ਮਾਪਿਆਂ ਦੀ ਜਾਣਕਾਰੀ ਭਰੋ।',role:'ਕਲਾਸ',rolePh:'ਜਿਵੇਂ 8ਵੀਂ',idno:'ਰੋਲ ਨੰਬਰ',idPh:'ਜਿਵੇਂ 25',dept:'ਸੈਕਸ਼ਨ',deptPh:'ਜਿਵੇਂ A',phone:'ਮਾਪਿਆਂ ਦਾ ਮੋਬਾਈਲ',phonePh:'ਮੋਬਾਈਲ ਨੰਬਰ',valid:'ਜਨਮ ਮਿਤੀ',validPh:'DD/MM/YYYY',address:'ਘਰ ਦਾ ਪਤਾ',addressPh:'ਪੂਰਾ ਪਤਾ',preview:['Roll No:','Section:','Parent Phone:','Date of Birth:'],tag:'SCHOOL STUDENT ID'},
+employee:{help:'ਕਰਮਚਾਰੀ ਦਾ ਨਾਮ, ਅਹੁਦਾ, ਵਿਭਾਗ ਅਤੇ ਸੰਪਰਕ ਵੇਰਵੇ ਭਰੋ।',role:'ਅਹੁਦਾ',rolePh:'ਜਿਵੇਂ Manager',idno:'Employee ID',idPh:'EMP-001',dept:'ਵਿਭਾਗ',deptPh:'ਜਿਵੇਂ Accounts',phone:'ਮੋਬਾਈਲ',phonePh:'ਮੋਬਾਈਲ ਨੰਬਰ',valid:'ਮਿਆਦ / Valid Till',validPh:'DD/MM/YYYY',address:'ਦਫ਼ਤਰ ਦਾ ਪਤਾ',addressPh:'ਕੰਪਨੀ ਦਾ ਪਤਾ',preview:['Employee ID:','Department:','Phone:','Valid Till:'],tag:'EMPLOYEE ID CARD'},
+college:{help:'ਕਾਲਜ ਵਿਦਿਆਰਥੀ ਦਾ ਕੋਰਸ, ਸੈਸ਼ਨ, ਰੋਲ ਨੰਬਰ ਅਤੇ ਸੰਪਰਕ ਭਰੋ।',role:'ਕੋਰਸ / ਕਲਾਸ',rolePh:'ਜਿਵੇਂ B.A. / B.Sc.',idno:'ਰੋਲ ਨੰਬਰ',idPh:'Roll Number',dept:'ਸੈਸ਼ਨ / ਸੈਕਸ਼ਨ',deptPh:'2026–27 / A',phone:'ਸੰਪਰਕ ਨੰਬਰ',phonePh:'ਮੋਬਾਈਲ ਨੰਬਰ',valid:'ਕਾਰਡ ਮਿਆਦ',validPh:'DD/MM/YYYY',address:'ਕਾਲਜ ਦਾ ਪਤਾ',addressPh:'ਕਾਲਜ ਦਾ ਪਤਾ',preview:['Roll No:','Session:','Phone:','Valid Till:'],tag:'COLLEGE STUDENT ID'},
+work:{help:'ਵਰਕਰ ਦਾ ਨਾਮ, ਕੰਮ/ਟਰੇਡ, ਵਰਕਰ ID ਅਤੇ ਕੰਮ ਵਾਲੀ ਥਾਂ ਭਰੋ।',role:'ਕੰਮ / ਅਹੁਦਾ',rolePh:'ਜਿਵੇਂ Electrician',idno:'Worker ID',idPh:'WRK-001',dept:'ਸਾਈਟ / ਵਿਭਾਗ',deptPh:'Work Site',phone:'ਐਮਰਜੈਂਸੀ ਸੰਪਰਕ',phonePh:'ਮੋਬਾਈਲ ਨੰਬਰ',valid:'ਮਿਆਦ / Valid Till',validPh:'DD/MM/YYYY',address:'ਕੰਮ ਵਾਲੀ ਥਾਂ ਦਾ ਪਤਾ',addressPh:'ਸਾਈਟ ਦਾ ਪਤਾ',preview:['Worker ID:','Site / Dept:','Emergency:','Valid Till:'],tag:'WORKER ID CARD'},
+other:{help:'ਆਪਣੀ ਲੋੜ ਮੁਤਾਬਕ ਸੰਸਥਾ, ਅਹੁਦਾ ਅਤੇ ਪਛਾਣ ਦੀ ਜਾਣਕਾਰੀ ਭਰੋ।',role:'ਅਹੁਦਾ / ਕਿਸਮ',rolePh:'Designation',idno:'ID Number',idPh:'ID-001',dept:'ਵਿਭਾਗ',deptPh:'Department',phone:'ਮੋਬਾਈਲ',phonePh:'Phone',valid:'ਮਿਆਦ / Valid Till',validPh:'DD/MM/YYYY',address:'ਪਤਾ',addressPh:'Address',preview:['ID Number:','Department:','Phone:','Valid Till:'],tag:'IDENTITY CARD'}
+};
+function applyCardType(){
+const c=typeConfigs[$('cardType').value];
+$('typeHelp').textContent=c.help;
+[['role',c.role,c.rolePh],['idno',c.idno,c.idPh],['dept',c.dept,c.deptPh],['phone',c.phone,c.phonePh],['valid',c.valid,c.validPh],['address',c.address,'']].forEach(([id,label,ph])=>{document.querySelector('label[for="'+id+'"]').textContent=label;$ (id).placeholder=ph});
+['pIdLabel','pDeptLabel','pPhoneLabel','pValidLabel'].forEach((id,i)=>$(id).textContent=c.preview[i]);
+$('tagline').value=c.tag;render();
+}
+$('cardType').addEventListener('change',applyCardType);
 fields.forEach(id=>$(id).addEventListener('input',render));
 function imageInput(inputId,kind){$(inputId).addEventListener('change',e=>{const file=e.target.files&&e.target.files[0];if(!file)return;if(!file.type.startsWith('image/'))return alert('ਕਿਰਪਾ ਕਰਕੇ image file ਚੁਣੋ।');const reader=new FileReader();reader.onload=()=>{if(kind==='photo'){photoUrl=reader.result;$('pPhoto').src=photoUrl}else{logoUrl=reader.result;$('logoBox').innerHTML='<img alt="Logo" style="width:100%;height:100%;object-fit:contain" src="'+logoUrl+'">'}};reader.readAsDataURL(file)})}
 imageInput('photo','photo');imageInput('logoFile','logo');
@@ -93,7 +117,7 @@ $('backText').addEventListener('input',()=>{if(showBack)side(true)});$('qrText')
 $('printBtn').addEventListener('click',()=>{const size=$('cardSize').value;let w=85.6,h=53.98;if(size==='custom'){w=Number($('cardWidth').value);h=Number($('cardHeight').value)}else [w,h]=size.split(',').map(Number);if(!Number.isFinite(w)||!Number.isFinite(h)||w<=0||h<=0)return alert('ਕਾਰਡ ਦਾ ਸਹੀ ਸਾਈਜ਼ ਭਰੋ।');document.documentElement.style.setProperty('--print-card-width',w+'mm');document.documentElement.style.setProperty('--print-card-height',h+'mm');window.print()});
 $('cardSize').addEventListener('change',()=>{$('customSize').hidden=$('cardSize').value!=='custom'});
 $('resetBtn').addEventListener('click',()=>{if(!confirm('ਸਾਰੀਆਂ settings reset ਕਰਨੀਆਂ ਹਨ?'))return;fields.forEach(id=>{if(id==='accent')$(id).value='#1769aa';else $(id).value=id==='org'?'YOUR ORGANIZATION':id==='tagline'?'IDENTITY CARD':id==='backText'?'If found, please return this card to the issuing organization.':''});$('photo').value='';$('logoFile').value='';photoUrl='';logoUrl='';$('pPhoto').src='data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="240" height="320"%3E%3Crect width="100%25" height="100%25" fill="%23eaf0f5"/%3E%3C/svg%3E';side(false);render()});
-render();
+applyCardType();render();
 })();
 </script>
 </body></html>
