@@ -165,8 +165,8 @@ function drawPreview(){
 }
 function collectSelectedFiles(){
  const list=[];
- if(frontUpload.files[0]){const f=frontUpload.files[0];Object.defineProperty(f,'__printLabel',{value:'Front Side'});list.push(f)}
- if(backUpload.files[0]){const f=backUpload.files[0];Object.defineProperty(f,'__printLabel',{value:'Back Side'});list.push(f)}
+ if(frontUpload.files[0]){const f=frontUpload.files[0];Object.defineProperty(f,'__printLabel',{value:'Front Side',configurable:true});list.push(f)}
+ if(backUpload.files[0]){const f=backUpload.files[0];Object.defineProperty(f,'__printLabel',{value:'Back Side',configurable:true});list.push(f)}
  list.push(...Array.from(upload.files||[]));
  return list;
 }
@@ -213,7 +213,7 @@ function goHome(){
 $('backToServices').addEventListener('click',goHome);
 $('homeBottom').addEventListener('click',goHome);
 updateSideOptions();
-[upload,frontUpload,backUpload].forEach(el=>el.addEventListener('change',()=>loadFiles(collectSelectedFiles())));
+
 $('sizePreset').addEventListener('change',()=>{$('customDimensions').hidden=$('sizePreset').value!=='custom';if(currentItems.length)refreshPreview()});
 ['outWidth','outHeight','fitMode','paperChoice','gapSize','rotateFile','copyCount','cropZoom','cropX','cropY'].forEach(id=>$(id).addEventListener('input',()=>{if(currentItems.length)refreshPreview()}));
 function refreshPreview(){try{setPrintVars();drawPreview()}catch(e){alert(e.message)}}
