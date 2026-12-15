@@ -210,6 +210,7 @@ $('backToServices').addEventListener('click',()=>{
  window.scrollTo({top:0,behavior:'smooth'});
 });
 updateSideOptions();
+[upload,frontUpload,backUpload].forEach(el=>el.addEventListener('change',()=>loadFiles(collectSelectedFiles())));
 $('sizePreset').addEventListener('change',()=>{$('customDimensions').hidden=$('sizePreset').value!=='custom';if(currentItems.length)refreshPreview()});
 ['outWidth','outHeight','fitMode','paperChoice','gapSize','rotateFile','copyCount','cropZoom','cropX','cropY'].forEach(id=>$(id).addEventListener('input',()=>{if(currentItems.length)refreshPreview()}));
 function refreshPreview(){try{setPrintVars();drawPreview()}catch(e){alert(e.message)}}
