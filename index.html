@@ -71,7 +71,7 @@ main.file-printer{display:block!important;margin:0!important;padding:0!important
 </section>
 <main id="documentPrinter" class="file-printer" hidden>
 <section class="panel">
-<button class="secondary" id="backToServices" type="button">← ਸਾਰੀਆਂ Print Services</button>
+<button class="secondary" id="backToServices" type="button">← Home</button>
 <h1 id="serviceTitle">Aadhaar Card Print</h1>
 <p class="sub" id="serviceDescription">ਆਪਣੀ ਅਸਲੀ ਫਾਈਲ ਅੱਪਲੋਡ ਕਰੋ, ਸਾਈਜ਼ ਅਤੇ Crop ਸੈੱਟ ਕਰਕੇ ਪ੍ਰਿੰਟ ਕਰੋ।</p>
 <label for="frontUpload">Front Side — ਅੱਗੇ ਵਾਲੀ ਫੋਟੋ</label>
@@ -95,6 +95,7 @@ main.file-printer{display:block!important;margin:0!important;padding:0!important
 <div class="preview-head"><h2>ਪ੍ਰਿੰਟ Preview</h2><span class="hint" id="fileInfo">ਹਾਲੇ ਕੋਈ ਫਾਈਲ ਨਹੀਂ ਚੁਣੀ</span></div>
 <div id="previewArea" class="file-preview"><div class="empty-preview">📄<br>ਆਪਣੀ PDF ਜਾਂ ਫੋਟੋ ਅੱਪਲੋਡ ਕਰੋ</div></div>
 </section>
+<div class="actions" style="justify-content:center;margin:16px 0 28px"><button class="secondary" id="homeBottom" type="button">← Home</button></div>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
@@ -203,12 +204,14 @@ function openService(category){
 document.querySelectorAll('.print-category').forEach(a=>a.addEventListener('click',event=>{
  event.preventDefault();openService(a.dataset.category||'ਹੋਰ ਦਸਤਾਵੇਜ਼ / ID');
 }));
-$('backToServices').addEventListener('click',()=>{
+function goHome(){
  clearCurrentFiles();
  $('documentPrinter').hidden=true;
  $('home').hidden=false;
  window.scrollTo({top:0,behavior:'smooth'});
-});
+}
+$('backToServices').addEventListener('click',goHome);
+$('homeBottom').addEventListener('click',goHome);
 updateSideOptions();
 [upload,frontUpload,backUpload].forEach(el=>el.addEventListener('change',()=>loadFiles(collectSelectedFiles())));
 $('sizePreset').addEventListener('change',()=>{$('customDimensions').hidden=$('sizePreset').value!=='custom';if(currentItems.length)refreshPreview()});
