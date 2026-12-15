@@ -71,10 +71,9 @@ main.file-printer{display:block!important;margin:0!important;padding:0!important
 </section>
 <main id="documentPrinter" class="file-printer" hidden>
 <section class="panel">
-<h1>ਫਾਈਲ ਅੱਪਲੋਡ ਕਰਕੇ ਸਾਈਜ਼ ਸੈੱਟ ਕਰੋ</h1>
-<p class="sub">ਕੋਈ ਨਵਾਂ ਕਾਰਡ ਨਹੀਂ ਬਣਾਉਣਾ। ਆਪਣੀ ਅਸਲੀ PDF ਜਾਂ ਫੋਟੋ ਅੱਪਲੋਡ ਕਰੋ ਅਤੇ ਪ੍ਰਿੰਟ ਕਰੋ।</p>
-<label for="docCategory">ਕਿਹੜਾ ਦਸਤਾਵੇਜ਼ ਹੈ?</label>
-<select id="docCategory"><option>Aadhaar Card</option><option>PAN Card</option><option>Voter Card</option><option>e-Shram Card</option><option>EPF / UAN</option><option>ਹੋਰ ਦਸਤਾਵੇਜ਼ / ID</option></select>
+<button class="secondary" id="backToServices" type="button">← ਸਾਰੀਆਂ Print Services</button>
+<h1 id="serviceTitle">Aadhaar Card Print</h1>
+<p class="sub" id="serviceDescription">ਆਪਣੀ ਅਸਲੀ ਫਾਈਲ ਅੱਪਲੋਡ ਕਰੋ, ਸਾਈਜ਼ ਅਤੇ Crop ਸੈੱਟ ਕਰਕੇ ਪ੍ਰਿੰਟ ਕਰੋ।</p>
 <label for="frontUpload">Front Side — ਅੱਗੇ ਵਾਲੀ ਫੋਟੋ</label>
 <input id="frontUpload" type="file" accept="image/*,application/pdf">
 <div id="backSideGroup">
@@ -171,23 +170,46 @@ function collectSelectedFiles(){
  return list;
 }
 [upload,frontUpload,backUpload].forEach(el=>el.addEventListener('change',()=>loadFiles(collectSelectedFiles())));
+let selectedCategory='Aadhaar Card';
+const serviceInfo={
+ 'Aadhaar Card':{title:'Aadhaar Card Print',desc:'Aadhaar ਦੇ Front ਅਤੇ Back ਜਾਂ ਦੋ ਪੇਜਾਂ ਵਾਲੀ PDF ਅੱਪਲੋਡ ਕਰੋ।',back:true,hint:'Front ਅਤੇ Back ਵੱਖਰੇ ਅੱਪਲੋਡ ਕਰੋ ਜਾਂ ਦੋਵੇਂ ਪੇਜਾਂ ਵਾਲੀ PDF ਚੁਣੋ।'},
+ 'PAN Card':{title:'PAN Card Print',desc:'PAN Card ਦੀ ਅਸਲੀ Front Side ਅੱਪਲੋਡ ਕਰੋ।',back:false,hint:'PAN Card ਲਈ ਸਿਰਫ਼ Front Side ਦੀ ਲੋੜ ਹੈ।'},
+ 'Voter Card':{title:'Voter Card Print',desc:'Voter Card ਦੇ ਦੋਵੇਂ ਪਾਸੇ ਅੱਪਲੋਡ ਕਰਕੇ ਸਾਈਜ਼ ਸੈੱਟ ਕਰੋ।',back:true,hint:'Front ਅਤੇ Back ਦੋਵੇਂ ਪਾਸੇ ਵੱਖਰੇ ਅੱਪਲੋਡ ਕਰੋ ਜਾਂ ਦੋ ਪੇਜਾਂ ਵਾਲੀ PDF ਚੁਣੋ।'},
+ 'e-Shram Card':{title:'e-Shram Card Print',desc:'e-Shram Card ਦੇ Front ਅਤੇ Back ਦੋਵੇਂ ਪਾਸੇ ਅੱਪਲੋਡ ਕਰੋ।',back:true,hint:'Front ਅਤੇ Back ਦੋਵੇਂ ਪਾਸੇ ਵੱਖਰੇ ਅੱਪਲੋਡ ਕਰੋ ਜਾਂ ਦੋ ਪੇਜਾਂ ਵਾਲੀ PDF ਚੁਣੋ।'},
+ 'EPF / UAN':{title:'EPF / UAN Document Print',desc:'EPF / UAN ਦੀ ਅਸਲੀ PDF ਜਾਂ ਕਈ ਪੇਜਾਂ ਵਾਲੀ ਫਾਈਲ ਅੱਪਲੋਡ ਕਰੋ।',back:true,hint:'PDF ਦੇ ਸਾਰੇ ਪੇਜ Preview ਵਿੱਚ ਆਉਣਗੇ। ਲੋੜ ਹੋਵੇ ਤਾਂ ਵੱਖਰੀ Front/Back ਫਾਈਲ ਵੀ ਚੁਣ ਸਕਦੇ ਹੋ।'},
+ 'ਹੋਰ ਦਸਤਾਵੇਜ਼ / ID':{title:'Other Document Print',desc:'ਆਪਣਾ ਅਸਲੀ ਦਸਤਾਵੇਜ਼ ਜਾਂ PDF ਅੱਪਲੋਡ ਕਰੋ।',back:true,hint:'ਇੱਕ ਜਾਂ ਕਈ ਪੇਜਾਂ ਵਾਲੀ PDF, ਜਾਂ Front/Back ਦੀਆਂ ਵੱਖਰੀਆਂ ਤਸਵੀਰਾਂ ਚੁਣੋ।'},
+ 'Photo Print':{title:'Photo Print',desc:'ਆਪਣੀ ਫੋਟੋ ਅੱਪਲੋਡ ਕਰੋ ਅਤੇ ਮਨਚਾਹਾ ਸਾਈਜ਼ ਤੇ Crop ਸੈੱਟ ਕਰੋ।',back:false,hint:'Photo Print ਲਈ ਸਿਰਫ਼ ਇੱਕ ਫੋਟੋ ਚੁਣੋ।'}
+};
 function updateSideOptions(){
- const frontOnly=$('docCategory').value==='PAN Card';
- $('backSideGroup').hidden=frontOnly;
- $('sideHint').textContent=frontOnly
-  ?'PAN Card ਲਈ ਸਿਰਫ਼ Front Side ਅੱਪਲੋਡ ਕਰੋ। Back Side ਦੀ ਲੋੜ ਨਹੀਂ ਹੈ।'
-  :'ਇਸ ਦਸਤਾਵੇਜ਼ ਲਈ ਆਮ ਤੌਰ ’ਤੇ Front ਅਤੇ Back ਦੋਵੇਂ ਪਾਸੇ ਚਾਹੀਦੇ ਹਨ। ਦੋਵੇਂ ਵੱਖ-ਵੱਖ ਚੁਣੋ ਜਾਂ ਦੋ ਪੇਜਾਂ ਵਾਲੀ PDF ਅੱਪਲੋਡ ਕਰੋ।';
- if(frontOnly&&backUpload.files.length){backUpload.value='';loadFiles(collectSelectedFiles())}
+ const info=serviceInfo[selectedCategory]||serviceInfo['ਹੋਰ ਦਸਤਾਵੇਜ਼ / ID'];
+ $('serviceTitle').textContent=info.title;
+ $('serviceDescription').textContent=info.desc;
+ $('backSideGroup').hidden=!info.back;
+ $('sideHint').textContent=info.hint;
 }
-$('docCategory').addEventListener('change',updateSideOptions);
-updateSideOptions();
-document.querySelectorAll('.print-category').forEach(a=>a.addEventListener('click',event=>{
- event.preventDefault();
- $('docCategory').value=a.dataset.category||'ਹੋਰ ਦਸਤਾਵੇਜ਼ / ID';
+function clearCurrentFiles(){
+ renderToken++;
+ currentItems.forEach(x=>{if(x.url)URL.revokeObjectURL(x.url)});
+ currentItems=[];upload.value='';frontUpload.value='';backUpload.value='';empty();
+}
+function openService(category){
+ selectedCategory=category in serviceInfo?category:'ਹੋਰ ਦਸਤਾਵੇਜ਼ / ID';
+ clearCurrentFiles();
  updateSideOptions();
+ $('home').hidden=true;
  $('documentPrinter').hidden=false;
  $('documentPrinter').scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.querySelectorAll('.print-category').forEach(a=>a.addEventListener('click',event=>{
+ event.preventDefault();openService(a.dataset.category||'ਹੋਰ ਦਸਤਾਵੇਜ਼ / ID');
 }));
+$('backToServices').addEventListener('click',()=>{
+ clearCurrentFiles();
+ $('documentPrinter').hidden=true;
+ $('home').hidden=false;
+ window.scrollTo({top:0,behavior:'smooth'});
+});
+updateSideOptions();
 $('sizePreset').addEventListener('change',()=>{$('customDimensions').hidden=$('sizePreset').value!=='custom';if(currentItems.length)refreshPreview()});
 ['outWidth','outHeight','fitMode','paperChoice','gapSize','rotateFile','copyCount','cropZoom','cropX','cropY'].forEach(id=>$(id).addEventListener('input',()=>{if(currentItems.length)refreshPreview()}));
 function refreshPreview(){try{setPrintVars();drawPreview()}catch(e){alert(e.message)}}
