@@ -35,11 +35,11 @@ button{border:0;border-radius:10px;padding:11px 15px;font:inherit;font-weight:70
 .file-preview{min-height:420px;padding:18px;display:flex;flex-wrap:wrap;align-content:flex-start;align-items:flex-start;justify-content:center;gap:8px;background:#edf2f7;border-radius:12px;overflow:auto}
 .empty-preview{width:100%;min-height:360px;display:grid;place-content:center;text-align:center;color:#71869a;line-height:2}
 .print-item{width:var(--item-width,85.6mm);height:var(--item-height,54mm);background:#fff;display:grid;place-items:center;overflow:hidden;border:1px solid #cbd5df;box-shadow:0 3px 12px #102a4318;flex:none}
-.print-item img,.print-item canvas{width:100%;height:100%;object-fit:var(--fit-mode,contain);object-position:var(--crop-x,50%) var(--crop-y,50%);transform:scale(var(--crop-zoom,1)) rotate(var(--rotation,0deg));transform-origin:var(--crop-x,50%) var(--crop-y,50%);display:block}
+.print-item img,.print-item canvas{width:100%;height:100%;object-fit:var(--fit-mode,contain);object-position:var(--crop-x,50%) var(--crop-y,50%);transform:translate(var(--pan-x,0px),var(--pan-y,0px)) scale(var(--crop-zoom,1)) rotate(var(--rotation,0deg));transform-origin:center;display:block;touch-action:none;user-select:none;-webkit-user-drag:none;cursor:grab}
 .print-item canvas{object-fit:var(--fit-mode,contain)}
 .page-caption{display:none}
 .file-preview .print-item{width:min(var(--preview-width,323px),100%);height:auto;aspect-ratio:var(--item-ratio,1.585);max-height:440px}
-.file-preview .print-item img,.file-preview .print-item canvas{width:100%;height:100%;object-fit:var(--fit-mode,contain);object-position:var(--crop-x,50%) var(--crop-y,50%);transform:scale(var(--crop-zoom,1)) rotate(var(--rotation,0deg));transform-origin:var(--crop-x,50%) var(--crop-y,50%)}
+.file-preview .print-item img,.file-preview .print-item canvas{width:100%;height:100%;object-fit:var(--fit-mode,contain);object-position:var(--crop-x,50%) var(--crop-y,50%);transform:translate(var(--pan-x,0px),var(--pan-y,0px)) scale(var(--crop-zoom,1)) rotate(var(--rotation,0deg));transform-origin:center;touch-action:none;cursor:grab}
 .file-preview .eshram-item{width:min(100%,520px);height:auto;aspect-ratio:var(--eshram-ratio,1.414);padding:0}.file-preview .eshram-item canvas{width:100%;height:auto;aspect-ratio:var(--eshram-ratio,1.414);object-fit:contain;transform:none}
 @media(max-width:820px){.file-printer{grid-template-columns:1fr!important}.file-preview{min-height:280px}}
 @media print{
@@ -95,7 +95,7 @@ main.file-printer{display:block!important;margin:0!important;padding:0!important
 </div>
 <div class="grid2"><div><label for="sizePreset">ਪ੍ਰਿੰਟ ਸਾਈਜ਼</label><select id="sizePreset"><option value="85.6,54">ATM / PVC Card — 85.6 × 54 mm</option><option value="90,55">90 × 55 mm</option><option value="custom">ਆਪਣਾ ਸਾਈਜ਼</option></select></div><div><label for="fitMode">ਫਾਈਲ ਕਿਵੇਂ ਫਿੱਟ ਕਰਨੀ ਹੈ?</label><select id="fitMode"><option value="contain">Fit — ਪੂਰੀ ਫਾਈਲ ਦਿਖਾਓ</option><option value="cover">Fill — ਕਿਨਾਰਿਆਂ ਤੋਂ Crop ਹੋ ਸਕਦੀ ਹੈ</option></select></div></div>
 <div class="grid2" id="customDimensions" hidden><div><label for="outWidth">ਚੌੜਾਈ (mm)</label><input id="outWidth" type="number" min="10" max="297" step="0.1" value="85.6"></div><div><label for="outHeight">ਉਚਾਈ (mm)</label><input id="outHeight" type="number" min="10" max="420" step="0.1" value="54"></div></div>
-<div class="grid2"><div><label for="cropZoom">Crop / Zoom</label><input id="cropZoom" type="range" min="1" max="3" step="0.05" value="1"></div><div><label for="cropX">Crop ਖੱਬੇ / ਸੱਜੇ</label><input id="cropX" type="range" min="0" max="100" value="50"></div></div><label for="cropY">Crop ਉੱਪਰ / ਹੇਠਾਂ</label><input id="cropY" type="range" min="0" max="100" value="50">
+<div class="grid2"><div><label for="cropZoom">Crop / Zoom</label><input id="cropZoom" type="range" min="1" max="3" step="0.05" value="1"></div><div><label for="cropX">Crop ਖੱਬੇ / ਸੱਜੇ</label><input id="cropX" type="range" min="0" max="100" value="50"></div></div><label for="cropY">Crop ਉੱਪਰ / ਹੇਠਾਂ</label><input id="cropY" type="range" min="0" max="100" value="50"><div class="hint">Manual Crop: Preview ਵਿੱਚ ਫੋਟੋ/PDF ਨੂੰ ਮਾਊਸ ਜਾਂ ਉਂਗਲ ਨਾਲ ਫੜ ਕੇ ਖੱਬੇ-ਸੱਜੇ ਜਾਂ ਉੱਪਰ-ਹੇਠਾਂ ਖਿੱਚੋ।</div><button class="secondary" id="resetCrop" type="button">Crop Reset</button>
 <div class="grid2"><div><label for="paperChoice">ਪੇਪਰ ਸਾਈਜ਼</label><select id="paperChoice"><option value="A4">A4 Sheet</option><option value="A5">A5 Sheet</option><option value="4x6">4 × 6 Photo Paper</option></select></div><div><label for="copyCount">ਕਾਪੀਆਂ ਦੀ ਗਿਣਤੀ</label><input id="copyCount" type="number" min="1" max="50" value="1"></div></div>
 <div class="grid2"><div><label for="gapSize">ਕਾਪੀਆਂ ਵਿਚਕਾਰ ਖਾਲੀ ਥਾਂ (mm)</label><input id="gapSize" type="number" min="0" max="20" value="3"></div><div><label for="rotateFile">ਘੁੰਮਾਓ</label><select id="rotateFile"><option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></div></div>
 <div class="actions"><button class="primary" id="printFileBtn" type="button" disabled>Print / Save PDF</button><button class="secondary" id="clearFileBtn" type="button">ਫਾਈਲ ਹਟਾਓ</button></div>
@@ -112,7 +112,7 @@ main.file-printer{display:block!important;margin:0!important;padding:0!important
 (function(){
 const $=id=>document.getElementById(id);
 const upload=$('fileUpload'),frontUpload=$('frontUpload'),backUpload=$('backUpload'),eshramUpload=$('eshramUpload'),preview=$('previewArea'),printBtn=$('printFileBtn');
-let currentItems=[],renderToken=0;
+let currentItems=[],renderToken=0,panX=0,panY=0,dragState=null;
 if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 function dimensions(){
  const preset=$('sizePreset').value;
@@ -127,7 +127,7 @@ function setPrintVars(){
  root.style.setProperty('--fit-mode',$('fitMode').value);
  root.style.setProperty('--crop-zoom',$('cropZoom').value);
  root.style.setProperty('--crop-x',$('cropX').value+'%');root.style.setProperty('--crop-y',$('cropY').value+'%');
- root.style.setProperty('--rotation',$('rotateFile').value+'deg');
+ root.style.setProperty('--rotation',$('rotateFile').value+'deg');root.style.setProperty('--pan-x',panX+'px');root.style.setProperty('--pan-y',panY+'px');
  const paper=$('paperChoice').value;root.style.setProperty('--paper-size',paper==='4x6'?'4in 6in':paper);
  return [w,h];
 }
@@ -147,7 +147,7 @@ function makeItem(node,label){
  item.appendChild(node);preview.appendChild(item);
 }
 async function loadFiles(files,options={}){
- const token=++renderToken;currentItems=[];preview.innerHTML='<div class="empty-preview">ਫਾਈਲਾਂ ਲੋਡ ਹੋ ਰਹੀਆਂ ਹਨ…</div>';printBtn.disabled=true;
+ const token=++renderToken;currentItems=[];panX=0;panY=0;document.documentElement.style.setProperty('--pan-x','0px');document.documentElement.style.setProperty('--pan-y','0px');preview.innerHTML='<div class="empty-preview">ਫਾਈਲਾਂ ਲੋਡ ਹੋ ਰਹੀਆਂ ਹਨ…</div>';printBtn.disabled=true;
  try{
   if(!files.length){empty();return;}
   for(let fi=0;fi<files.length;fi++){
@@ -242,6 +242,29 @@ updateSideOptions();
 $('sizePreset').addEventListener('change',()=>{$('customDimensions').hidden=$('sizePreset').value!=='custom';if(currentItems.length)refreshPreview()});
 ['outWidth','outHeight','fitMode','paperChoice','gapSize','rotateFile','copyCount','cropZoom','cropX','cropY'].forEach(id=>$(id).addEventListener('input',()=>{if(currentItems.length)refreshPreview()}));
 function refreshPreview(){try{setPrintVars();drawPreview()}catch(e){alert(e.message)}}
+preview.addEventListener('pointerdown',e=>{
+ const media=e.target.closest('.print-item img,.print-item canvas');
+ if(!media||media.closest('.eshram-item'))return;
+ dragState={x:e.clientX,y:e.clientY,panX,panY,pointerId:e.pointerId};
+ media.setPointerCapture?.(e.pointerId);media.style.cursor='grabbing';e.preventDefault();
+});
+preview.addEventListener('pointermove',e=>{
+ if(!dragState||e.pointerId!==dragState.pointerId)return;
+ const zoom=Number($('cropZoom').value)||1;
+ const item=preview.querySelector('.print-item:not(.eshram-item)');
+ if(!item)return;
+ const maxX=item.clientWidth*(zoom-1)/2,maxY=item.clientHeight*(zoom-1)/2;
+ panX=Math.max(-maxX,Math.min(maxX,dragState.panX+(e.clientX-dragState.x)));
+ panY=Math.max(-maxY,Math.min(maxY,dragState.panY+(e.clientY-dragState.y)));
+ document.documentElement.style.setProperty('--pan-x',panX+'px');
+ document.documentElement.style.setProperty('--pan-y',panY+'px');
+});
+function stopCropDrag(e){
+ if(dragState&&(!e||e.pointerId===dragState.pointerId)){dragState=null;preview.querySelectorAll('.print-item img,.print-item canvas').forEach(n=>n.style.cursor='grab')}
+}
+preview.addEventListener('pointerup',stopCropDrag);
+preview.addEventListener('pointercancel',stopCropDrag);
+$('resetCrop').addEventListener('click',()=>{panX=0;panY=0;$('cropZoom').value='1';$('cropX').value='50';$('cropY').value='50';refreshPreview()});
 $('printFileBtn').addEventListener('click',()=>{
  if(!currentItems.length)return;
  try{
