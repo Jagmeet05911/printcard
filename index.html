@@ -58,7 +58,7 @@ main.file-printer{display:block!important;margin:0!important;padding:0!important
 /* e-Shram: select the real card area on the full PDF page */
 .eshram-source-wrap{position:relative;width:min(100%,620px);margin:auto;line-height:0;touch-action:none;user-select:none}
 .eshram-source-wrap canvas{display:block;width:100%;height:auto;max-height:620px;object-fit:contain;pointer-events:none}
-.eshram-crop-box{position:absolute;border:3px solid #0879d1;background:transparent;box-shadow:none;cursor:ew-resize;touch-action:pan-y;user-select:none}
+.eshram-crop-box{position:absolute;border:3px solid #0879d1;background:#0879d11a;box-shadow:0 0 0 9999px #102a4333;cursor:ns-resize;touch-action:none;user-select:none;z-index:5}
 .eshram-crop-box:after{content:"";position:absolute;inset:0;border:1px dashed #fff;pointer-events:none}
 .eshram-crop-label{position:absolute;left:0;top:-27px;background:#1769aa;color:white;border-radius:5px;padding:3px 7px;font-size:12px;line-height:1.4;white-space:nowrap}
 </style>
@@ -202,7 +202,7 @@ function drawPreview(){
    eshramCrop.x=Math.max(0,Math.min(1-w,eshramCrop.x));eshramCrop.y=Math.max(0,Math.min(1-h,eshramCrop.y));
    box.style.left=(eshramCrop.x*100)+'%';box.style.top=(eshramCrop.y*100)+'%';box.style.width=(w*100)+'%';box.style.height=(h*100)+'%';
    const tag=document.createElement('span');tag.className='eshram-crop-label';tag.textContent='Front + Back ਨੂੰ ਫਰੇਮ ਵਿੱਚ ਲਿਆਓ';box.appendChild(tag);wrap.appendChild(box);preview.appendChild(wrap);
-   const note=document.createElement('div');note.className='hint';note.style.width='100%';note.style.textAlign='center';note.textContent='ਨੀਲਾ ਫਰੇਮ ਸਿਰਫ਼ Front ਅਤੇ Back ਵਾਲੇ ਹਿੱਸੇ ਨੂੰ ਘੇਰੇਗਾ। ਇਸਨੂੰ ਸੱਜੇ-ਖੱਬੇ ਖਿਸਕਾਓ। ਪੂਰੇ ਪੇਜ ਉੱਤੇ ਨੀਲਾ ਪਰਦਾ ਨਹੀਂ ਆਵੇਗਾ।';preview.appendChild(note);
+   const note=document.createElement('div');note.className='hint';note.style.width='100%';note.style.textAlign='center';note.textContent='ਨੀਲਾ ਫਰੇਮ Front ਉੱਪਰ ਅਤੇ Back ਹੇਠਾਂ ਦੋਵਾਂ ਨੂੰ ਘੇਰੇਗਾ। ਇਸਨੂੰ ਉੱਪਰ-ਹੇਠਾਂ ਖਿਸਕਾਓ।';preview.appendChild(note);
   }else{
    const node=cloneRenderableNode(entry.node);node.style.transform='';node.style.objectPosition='var(--crop-x,50%) var(--crop-y,50%)';
    makeItem(node,entry.label);
@@ -273,7 +273,7 @@ preview.addEventListener('pointerdown',e=>{
  if(cropBox){
   const wrap=cropBox.closest('.eshram-source-wrap'),rect=wrap.getBoundingClientRect();
   dragState={eshram:true,x:e.clientX,y:e.clientY,rect,originX:eshramCrop.x,originY:eshramCrop.y,pointerId:e.pointerId};
-  cropBox.setPointerCapture?.(e.pointerId);e.preventDefault();return;
+  preview.setPointerCapture?.(e.pointerId);e.preventDefault();return;
  }
  const media=e.target.closest('.print-item img,.print-item canvas');
  if(!media)return;
@@ -284,14 +284,14 @@ preview.addEventListener('pointerdown',e=>{
 });
 preview.addEventListener('pointermove',e=>{
  if(!dragState||e.pointerId!==dragState.pointerId)return;
- if(dragState.eshram){const dx=(e.clientX-dragState.x)/dragState.rect.width;eshramCrop.x=Math.max(0,Math.min(1-eshramCrop.w,dragState.originX+dx));const b=preview.querySelector('.eshram-crop-box');if(b)b.style.left=(eshramCrop.x*100)+'%';return;}
+ if(dragState.eshram){const dy=(e.clientY-dragState.y)/dragState.rect.height;eshramCrop.y=Math.max(0,Math.min(1-eshramCrop.h,dragState.originY+dy));const b=preview.querySelector('.eshram-crop-box');if(b)b.style.top=(eshramCrop.y*100)+'%';return;}
  const dx=e.clientX-dragState.x,dy=e.clientY-dragState.y;
  $('cropX').value=String(Math.max(0,Math.min(100,dragState.cropX-dx/Math.max(1,dragState.width)*100)));
  $('cropY').value=String(Math.max(0,Math.min(100,dragState.cropY-dy/Math.max(1,dragState.height)*100)));
  setPrintVars();
 });
 function stopCropDrag(e){
- if(dragState&&(!e||e.pointerId===dragState.pointerId)){dragState=null;preview.querySelectorAll('.print-item img,.print-item canvas').forEach(n=>n.style.cursor='grab');if(currentItems.length)refreshPreview()}
+ if(dragState&&(!e||e.pointerId===dragState.pointerId)){const wasEshram=dragState.eshram;dragState=null;preview.querySelectorAll('.print-item img,.print-item canvas').forEach(n=>n.style.cursor='grab');if(currentItems.length&&!wasEshram)refreshPreview()}
 }
 preview.addEventListener('pointerup',stopCropDrag);
 preview.addEventListener('pointercancel',stopCropDrag);
