@@ -35,11 +35,11 @@ button{border:0;border-radius:10px;padding:11px 15px;font:inherit;font-weight:70
 .file-preview{min-height:420px;padding:18px;display:flex;flex-wrap:wrap;align-content:flex-start;align-items:flex-start;justify-content:center;gap:8px;background:#edf2f7;border-radius:12px;overflow:auto}
 .empty-preview{width:100%;min-height:360px;display:grid;place-content:center;text-align:center;color:#71869a;line-height:2}
 .print-item{width:var(--item-width,85.6mm);height:var(--item-height,54mm);background:#fff;display:grid;place-items:center;overflow:hidden;border:1px solid #cbd5df;box-shadow:0 3px 12px #102a4318;flex:none}
-.print-item img,.print-item canvas{width:100%;height:100%;object-fit:var(--fit-mode,contain);object-position:var(--crop-x,50%) var(--crop-y,50%);transform:scale(var(--crop-zoom,1)) rotate(var(--rotation,0deg));transform-origin:center;display:block}
+.print-item img,.print-item canvas{width:100%;height:100%;object-fit:var(--fit-mode,contain);object-position:var(--crop-x,50%) var(--crop-y,50%);transform:scale(var(--crop-zoom,1)) rotate(var(--rotation,0deg));transform-origin:var(--crop-x,50%) var(--crop-y,50%);display:block}
 .print-item canvas{object-fit:var(--fit-mode,contain)}
 .page-caption{display:none}
 .file-preview .print-item{width:min(var(--preview-width,323px),100%);height:auto;aspect-ratio:var(--item-ratio,1.585);max-height:440px}
-.file-preview .print-item img,.file-preview .print-item canvas{width:100%;height:100%;object-fit:var(--fit-mode,contain);object-position:var(--crop-x,50%) var(--crop-y,50%);transform:scale(var(--crop-zoom,1)) rotate(var(--rotation,0deg));transform-origin:center}
+.file-preview .print-item img,.file-preview .print-item canvas{width:100%;height:100%;object-fit:var(--fit-mode,contain);object-position:var(--crop-x,50%) var(--crop-y,50%);transform:scale(var(--crop-zoom,1)) rotate(var(--rotation,0deg));transform-origin:var(--crop-x,50%) var(--crop-y,50%)}
 .file-preview .eshram-item{width:min(100%,520px);height:auto;aspect-ratio:var(--eshram-ratio,1.414);padding:0}.file-preview .eshram-item canvas{width:100%;height:auto;aspect-ratio:var(--eshram-ratio,1.414);object-fit:contain;transform:none}
 @media(max-width:820px){.file-printer{grid-template-columns:1fr!important}.file-preview{min-height:280px}}
 @media print{
@@ -246,9 +246,9 @@ $('printFileBtn').addEventListener('click',()=>{
  if(!currentItems.length)return;
  try{
   setPrintVars();const copies=Math.max(1,Math.min(50,Number($('copyCount').value)||1));
-  const originals=currentItems.map(entry=>{const node=entry.node.cloneNode(true);if(node.tagName==='CANVAS'){const img=document.createElement('img');img.src=node.toDataURL('image/png');node.replaceWith(img)}return {node,label:entry.label}});
+  const originals=currentItems.map(entry=>{let node=cloneRenderableNode(entry.node);if(node.tagName==='CANVAS'){const img=document.createElement('img');img.src=node.toDataURL('image/png');node=img}return {node,label:entry.label,eshram:entry.eshram}});
   preview.innerHTML='';
-  for(let c=0;c<copies;c++)for(const entry of originals){const item=document.createElement('div');item.className='print-item'+(selectedCategory==='e-Shram Card'?' eshram-item':'');item.appendChild(entry.node.cloneNode(true));preview.appendChild(item)}
+  for(let c=0;c<copies;c++)for(const entry of originals){const item=document.createElement('div');item.className='print-item'+(entry.eshram?' eshram-item':'');item.appendChild(cloneRenderableNode(entry.node));preview.appendChild(item)}
   window.print();
  }catch(e){alert(e.message)}
 });
