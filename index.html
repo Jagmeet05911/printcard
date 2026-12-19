@@ -58,7 +58,7 @@ main.file-printer{display:block!important;margin:0!important;padding:0!important
 /* e-Shram: select the real card area on the full PDF page */
 .eshram-source-wrap{position:relative;width:min(100%,620px);margin:auto;line-height:0;touch-action:none;user-select:none}
 .eshram-source-wrap canvas{display:block;width:100%;height:auto;max-height:620px;object-fit:contain;pointer-events:none}
-.eshram-crop-box{position:absolute;border:2px solid #0879d1;background:#1769aa20;box-shadow:0 0 0 9999px #102a4366;cursor:move;touch-action:none}
+.eshram-crop-box{position:absolute;border:3px solid #0879d1;background:transparent;box-shadow:none;cursor:ew-resize;touch-action:pan-y;user-select:none}
 .eshram-crop-box:after{content:"";position:absolute;inset:0;border:1px dashed #fff;pointer-events:none}
 .eshram-crop-label{position:absolute;left:0;top:-27px;background:#1769aa;color:white;border-radius:5px;padding:3px 7px;font-size:12px;line-height:1.4;white-space:nowrap}
 </style>
@@ -202,7 +202,7 @@ function drawPreview(){
    eshramCrop.x=Math.max(0,Math.min(1-w,eshramCrop.x));eshramCrop.y=Math.max(0,Math.min(1-h,eshramCrop.y));
    box.style.left=(eshramCrop.x*100)+'%';box.style.top=(eshramCrop.y*100)+'%';box.style.width=(w*100)+'%';box.style.height=(h*100)+'%';
    const tag=document.createElement('span');tag.className='eshram-crop-label';tag.textContent='Front + Back ਨੂੰ ਫਰੇਮ ਵਿੱਚ ਲਿਆਓ';box.appendChild(tag);wrap.appendChild(box);preview.appendChild(wrap);
-   const note=document.createElement('div');note.className='hint';note.style.width='100%';note.style.textAlign='center';note.textContent='Front ਉੱਪਰ ਅਤੇ Back ਹੇਠਾਂ ਰੱਖ ਕੇ ਨੀਲੇ ਲੰਬੇ ਫਰੇਮ ਨੂੰ ਸੱਜੇ-ਖੱਬੇ ਖਿਸਕਾਓ।';preview.appendChild(note);
+   const note=document.createElement('div');note.className='hint';note.style.width='100%';note.style.textAlign='center';note.textContent='ਨੀਲਾ ਫਰੇਮ ਸਿਰਫ਼ Front ਅਤੇ Back ਵਾਲੇ ਹਿੱਸੇ ਨੂੰ ਘੇਰੇਗਾ। ਇਸਨੂੰ ਸੱਜੇ-ਖੱਬੇ ਖਿਸਕਾਓ। ਪੂਰੇ ਪੇਜ ਉੱਤੇ ਨੀਲਾ ਪਰਦਾ ਨਹੀਂ ਆਵੇਗਾ।';preview.appendChild(note);
   }else{
    const node=cloneRenderableNode(entry.node);node.style.transform='';node.style.objectPosition='var(--crop-x,50%) var(--crop-y,50%)';
    makeItem(node,entry.label);
