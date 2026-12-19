@@ -156,6 +156,17 @@ function makeItem(node,label){
  const item=document.createElement('div');item.className='print-item';item.dataset.label=label;
  item.appendChild(node);preview.appendChild(item);
 }
+function detectContentCrop(canvas){
+ const ctx=canvas.getContext('2d',{willReadFrequently:true}),w=canvas.width,h=canvas.height;
+ const data=ctx.getImageData(0,0,w,h).data,step=2;
+ const rowMin=Math.max(2,Math.floor(w*.0015)),colMin=Math.max(2,Math.floor(h*.0015));
+ let top=h,bottom=-1,left=w,right=-1;
+ for(let y=0;y<h;y+=step){let count=0;for(let x=0;x<w;x+=step){const p=(y*w+x)*4;if(data[p+3]>20&&(data[p]<238||data[p+1]<238||data[p+2]<238))count++;}if(count>=rowMin){top=Math.min(top,y);bottom=Math.max(bottom,y);}}
+ for(let x=0;x<w;x+=step){let count=0;for(let y=0;y<h;y+=step){const p=(y*w+x)*4;if(data[p+3]>20&&(data[p]<238||data[p+1]<238||data[p+2]<238))count++;}if(count>=colMin){left=Math.min(left,x);right=Math.max(right,x);}}
+ if(bottom<top||right<left)return {x:.08,y:.08,w:.84,h:.84,initialized:true};
+ const px=Math.round(w*.025),py=Math.round(h*.02);left=Math.max(0,left-px);right=Math.min(w-1,right+px);top=Math.max(0,top-py);bottom=Math.min(h-1,bottom+py);
+ return {x:left/w,y:top/h,w:(right-left)/w,h:(bottom-top)/h,initialized:true};
+}
 async function loadFiles(files,options={}){
  const token=++renderToken;currentItems=[];panX=0;panY=0;document.documentElement.style.setProperty('--pan-x','0px');document.documentElement.style.setProperty('--pan-y','0px');preview.innerHTML='<div class="empty-preview">ਫਾਈਲਾਂ ਲੋਡ ਹੋ ਰਹੀਆਂ ਹਨ…</div>';printBtn.disabled=true;
  try{
@@ -174,6 +185,7 @@ async function loadFiles(files,options={}){
      const page=await doc.getPage(n),viewport=page.getViewport({scale:options.eshram?1.25:1.8});
      const canvas=document.createElement('canvas');canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);
      await page.render({canvasContext:canvas.getContext('2d'),viewport}).promise;
+     if(options.eshram)eshramCrop=detectContentCrop(canvas);
      currentItems.push({node:canvas,label:doc.numPages>1?file.name+' — ਪੇਜ '+n:label,eshram:!!options.eshram,ratio:viewport.width/viewport.height,page:options.eshram?page:null,pageWidth:viewport.width,pageHeight:viewport.height});
      if(options.eshram)document.documentElement.style.setProperty('--eshram-ratio',viewport.width/viewport.height);
     }
@@ -194,7 +206,7 @@ function drawPreview(){
    const wrap=document.createElement('div');wrap.className='eshram-source-wrap';wrap.dataset.index=String(i);
    const node=cloneRenderableNode(entry.node);node.style.width='100%';node.style.height='auto';wrap.appendChild(node);
    const box=document.createElement('div');box.className='eshram-crop-box';
-   if(!eshramCrop.initialized)eshramCrop={x:.15,y:.15,w:.7,h:.7};
+   if(!eshramCrop.initialized)eshramCrop={x:.08,y:.08,w:.84,h:.84,initialized:true};
    box.style.left=(eshramCrop.x*100)+'%';box.style.top=(eshramCrop.y*100)+'%';box.style.width=(eshramCrop.w*100)+'%';box.style.height=(eshramCrop.h*100)+'%';
    const tag=document.createElement('span');tag.className='eshram-crop-label';tag.textContent='ਕਾਰਡ ਦੇ ਆਲੇ-ਦੁਆਲੇ ਫਰੇਮ ਖਿੱਚੋ';box.appendChild(tag);wrap.appendChild(box);preview.appendChild(wrap);
    const note=document.createElement('div');note.className='hint';note.style.width='100%';note.style.textAlign='center';note.textContent='ਪੂਰੇ ਪੇਜ ਉੱਤੇ Front ਅਤੇ Back ਦੋਵਾਂ ਨੂੰ ਘੇਰਦਾ ਫਰੇਮ ਖਿੱਚੋ।';preview.appendChild(note);
