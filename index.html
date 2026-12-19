@@ -101,7 +101,7 @@ main.file-printer{display:block!important;margin:0!important;padding:0!important
 </div>
 <div class="grid2"><div><label for="sizePreset">ਪ੍ਰਿੰਟ ਸਾਈਜ਼</label><select id="sizePreset"><option value="85.6,54">ATM / PVC Card — 85.6 × 54 mm</option><option value="90,55">90 × 55 mm</option><option value="custom">ਆਪਣਾ ਸਾਈਜ਼</option></select></div><div><label for="fitMode">ਫਾਈਲ ਕਿਵੇਂ ਫਿੱਟ ਕਰਨੀ ਹੈ?</label><select id="fitMode"><option value="contain">Fit — ਪੂਰੀ ਫਾਈਲ ਦਿਖਾਓ</option><option value="cover">Fill — ਕਿਨਾਰਿਆਂ ਤੋਂ Crop ਹੋ ਸਕਦੀ ਹੈ</option></select></div></div>
 <div class="grid2" id="customDimensions" hidden><div><label for="outWidth">ਚੌੜਾਈ (mm)</label><input id="outWidth" type="number" min="10" max="297" step="0.1" value="85.6"></div><div><label for="outHeight">ਉਚਾਈ (mm)</label><input id="outHeight" type="number" min="10" max="420" step="0.1" value="54"></div></div>
-<div class="grid2"><div><label for="cropZoom">Crop / Zoom</label><input id="cropZoom" type="range" min="1" max="3" step="0.05" value="1"></div><div><label for="cropX">Crop ਖੱਬੇ / ਸੱਜੇ</label><input id="cropX" type="range" min="0" max="100" value="50"></div></div><label for="cropY">Crop ਉੱਪਰ / ਹੇਠਾਂ</label><input id="cropY" type="range" min="0" max="100" value="50"><div class="hint">Manual Crop: Preview ਵਿੱਚ ਫੋਟੋ/PDF ਨੂੰ ਮਾਊਸ ਜਾਂ ਉਂਗਲ ਨਾਲ ਫੜ ਕੇ ਖੱਬੇ-ਸੱਜੇ ਜਾਂ ਉੱਪਰ-ਹੇਠਾਂ ਖਿੱਚੋ।</div><button class="secondary" id="resetCrop" type="button">Crop Reset</button>
+<div id="basicCropControls"><div class="grid2"><div><label for="cropZoom">Crop / Zoom</label><input id="cropZoom" type="range" min="1" max="3" step="0.05" value="1"></div><div><label for="cropX">Crop ਖੱਬੇ / ਸੱਜੇ</label><input id="cropX" type="range" min="0" max="100" value="50"></div></div><label for="cropY">Crop ਉੱਪਰ / ਹੇਠਾਂ</label><input id="cropY" type="range" min="0" max="100" value="50"><div class="hint">Manual Crop: Preview ਵਿੱਚ ਫੋਟੋ/PDF ਨੂੰ ਮਾਊਸ ਜਾਂ ਉਂਗਲ ਨਾਲ ਫੜ ਕੇ ਖੱਬੇ-ਸੱਜੇ ਜਾਂ ਉੱਪਰ-ਹੇਠਾਂ ਖਿੱਚੋ।</div></div><div id="eshramManualHint" class="hint" hidden>ਪੂਰੇ PDF ਪੇਜ ਉੱਤੇ ਉਂਗਲ ਜਾਂ ਮਾਊਸ ਨਾਲ Front ਅਤੇ Back ਦੋਵਾਂ ਦੇ ਆਲੇ-ਦੁਆਲੇ ਫਰੇਮ ਖਿੱਚੋ। ਫਰੇਮ ਫੜ ਕੇ ਹਿਲਾ ਵੀ ਸਕਦੇ ਹੋ।</div><button class="secondary" id="resetCrop" type="button">Crop Reset</button>
 <div class="grid2"><div><label for="paperChoice">ਪੇਪਰ ਸਾਈਜ਼</label><select id="paperChoice"><option value="A4">A4 Sheet</option><option value="A5">A5 Sheet</option><option value="4x6">4 × 6 Photo Paper</option></select></div><div><label for="orientation">ਪੇਪਰ ਦਿਸ਼ਾ</label><select id="orientation"><option value="portrait">Portrait (ਖੜ੍ਹਾ)</option><option value="landscape">Landscape (ਲੇਟਵਾਂ)</option></select></div></div>
 <div class="grid2"><div><label for="copyCount">ਕੁੱਲ ਕਾਪੀਆਂ</label><input id="copyCount" type="number" min="1" max="50" value="1"></div><div><label for="sheetCols">ਇੱਕ ਕਤਾਰ ਵਿੱਚ ਕਾਪੀਆਂ</label><select id="sheetCols"><option value="1">1 ਕਾਪੀ</option><option value="2">2 ਕਾਪੀਆਂ</option><option value="4">4 ਕਾਪੀਆਂ</option><option value="8">8 ਕਾਪੀਆਂ</option></select></div></div>
 <div class="grid2"><div><label for="marginSize">ਪੇਪਰ ਮਾਰਜਿਨ (mm)</label><input id="marginSize" type="number" min="0" max="25" step="0.5" value="5"></div><div><label for="gapSize">ਕਾਪੀਆਂ ਵਿਚਕਾਰ ਖਾਲੀ ਥਾਂ (mm)</label><input id="gapSize" type="number" min="0" max="20" value="3"></div></div>
@@ -194,15 +194,10 @@ function drawPreview(){
    const wrap=document.createElement('div');wrap.className='eshram-source-wrap';wrap.dataset.index=String(i);
    const node=cloneRenderableNode(entry.node);node.style.width='100%';node.style.height='auto';wrap.appendChild(node);
    const box=document.createElement('div');box.className='eshram-crop-box';
-   const ratio=dimensions()[0]/dimensions()[1],pageRatio=entry.pageWidth/entry.pageHeight;
-   let h=Math.min(.72,.72*pageRatio/ratio),w=h*ratio/pageRatio;
-   if(w>.82){w=.82;h=w*pageRatio/ratio}
-   if(!eshramCrop.initialized){eshramCrop={x:(1-w)/2,y:(1-h)/2,w,h,initialized:true}}
-   eshramCrop.w=w;eshramCrop.h=h;
-   eshramCrop.x=Math.max(0,Math.min(1-w,eshramCrop.x));eshramCrop.y=Math.max(0,Math.min(1-h,eshramCrop.y));
-   box.style.left=(eshramCrop.x*100)+'%';box.style.top=(eshramCrop.y*100)+'%';box.style.width=(w*100)+'%';box.style.height=(h*100)+'%';
-   const tag=document.createElement('span');tag.className='eshram-crop-label';tag.textContent='Front + Back ਨੂੰ ਫਰੇਮ ਵਿੱਚ ਲਿਆਓ';box.appendChild(tag);wrap.appendChild(box);preview.appendChild(wrap);
-   const note=document.createElement('div');note.className='hint';note.style.width='100%';note.style.textAlign='center';note.textContent='ਨੀਲਾ ਫਰੇਮ Front ਉੱਪਰ ਅਤੇ Back ਹੇਠਾਂ ਦੋਵਾਂ ਨੂੰ ਘੇਰੇਗਾ। ਇਸਨੂੰ ਉੱਪਰ-ਹੇਠਾਂ ਖਿਸਕਾਓ।';preview.appendChild(note);
+   if(!eshramCrop.initialized)eshramCrop={x:.15,y:.15,w:.7,h:.7};
+   box.style.left=(eshramCrop.x*100)+'%';box.style.top=(eshramCrop.y*100)+'%';box.style.width=(eshramCrop.w*100)+'%';box.style.height=(eshramCrop.h*100)+'%';
+   const tag=document.createElement('span');tag.className='eshram-crop-label';tag.textContent='ਕਾਰਡ ਦੇ ਆਲੇ-ਦੁਆਲੇ ਫਰੇਮ ਖਿੱਚੋ';box.appendChild(tag);wrap.appendChild(box);preview.appendChild(wrap);
+   const note=document.createElement('div');note.className='hint';note.style.width='100%';note.style.textAlign='center';note.textContent='ਪੂਰੇ ਪੇਜ ਉੱਤੇ Front ਅਤੇ Back ਦੋਵਾਂ ਨੂੰ ਘੇਰਦਾ ਫਰੇਮ ਖਿੱਚੋ।';preview.appendChild(note);
   }else{
    const node=cloneRenderableNode(entry.node);node.style.transform='';node.style.objectPosition='var(--crop-x,50%) var(--crop-y,50%)';
    makeItem(node,entry.label);
@@ -218,7 +213,7 @@ function collectSelectedFiles(){
  return list;
 }
 [upload,frontUpload,backUpload].forEach(el=>el.addEventListener('change',()=>loadFiles(collectSelectedFiles())));
-eshramUpload.addEventListener('change',()=>{const file=eshramUpload.files[0];if(!file){loadFiles([]);return;}if(!(file.type==='application/pdf'||file.name.toLowerCase().endsWith('.pdf'))){alert('e-Shram ਲਈ ਸਿਰਫ਼ PDF ਫਾਈਲ ਅੱਪਲੋਡ ਕਰੋ।');eshramUpload.value='';return;}upload.value='';frontUpload.value='';backUpload.value='';$('sizePreset').value='85.6,108';$('customDimensions').hidden=true;$('fitMode').value='cover';$('cropZoom').value='1';$('cropX').value='50';$('cropY').value='50';panX=0;panY=0;eshramCrop={x:.18,y:.18,w:.64,h:.40};loadFiles([file],{eshram:true});});
+eshramUpload.addEventListener('change',()=>{const file=eshramUpload.files[0];if(!file){loadFiles([]);return;}if(!(file.type==='application/pdf'||file.name.toLowerCase().endsWith('.pdf'))){alert('e-Shram ਲਈ ਸਿਰਫ਼ PDF ਫਾਈਲ ਅੱਪਲੋਡ ਕਰੋ।');eshramUpload.value='';return;}upload.value='';frontUpload.value='';backUpload.value='';$('sizePreset').value='85.6,108';$('customDimensions').hidden=true;$('fitMode').value='cover';$('cropZoom').value='1';$('cropX').value='50';$('cropY').value='50';panX=0;panY=0;eshramCrop={x:.15,y:.15,w:.7,h:.7};$('basicCropControls').hidden=true;$('eshramManualHint').hidden=false;loadFiles([file],{eshram:true});});
 let selectedCategory='Aadhaar Card';
 const serviceInfo={
  'Aadhaar Card':{title:'Aadhaar Card Print',desc:'Aadhaar ਦੇ Front ਅਤੇ Back ਜਾਂ ਦੋ ਪੇਜਾਂ ਵਾਲੀ PDF ਅੱਪਲੋਡ ਕਰੋ।',back:true,hint:'Front ਅਤੇ Back ਵੱਖਰੇ ਅੱਪਲੋਡ ਕਰੋ ਜਾਂ ਦੋਵੇਂ ਪੇਜਾਂ ਵਾਲੀ PDF ਚੁਣੋ।'},
@@ -244,7 +239,7 @@ function clearCurrentFiles(){
  currentItems=[];upload.value='';frontUpload.value='';backUpload.value='';empty();
 }
 function openService(category){
- selectedCategory=category in serviceInfo?category:'ਹੋਰ ਦਸਤਾਵੇਜ਼ / ID';
+ selectedCategory=category in serviceInfo?category:'ਹੋਰ ਦਸਤਾਵੇਜ਼ / ID';$('basicCropControls').hidden=selectedCategory==='e-Shram Card';$('eshramManualHint').hidden=selectedCategory!=='e-Shram Card';
  clearCurrentFiles();
  updateSideOptions();
  $('home').hidden=true;
@@ -269,12 +264,8 @@ $('sizePreset').addEventListener('change',()=>{$('customDimensions').hidden=$('s
 ['cropX','cropY'].forEach(id=>$(id).addEventListener('input',()=>{if(currentItems.length){$('fitMode').value='cover';refreshPreview()}}));
 function refreshPreview(){try{setPrintVars();drawPreview()}catch(e){alert(e.message)}}
 preview.addEventListener('pointerdown',e=>{
- const cropBox=e.target.closest('.eshram-crop-box');
- if(cropBox){
-  const wrap=cropBox.closest('.eshram-source-wrap'),rect=wrap.getBoundingClientRect();
-  dragState={eshram:true,x:e.clientX,y:e.clientY,rect,originX:eshramCrop.x,originY:eshramCrop.y,pointerId:e.pointerId};
-  preview.setPointerCapture?.(e.pointerId);e.preventDefault();return;
- }
+ const wrap=e.target.closest('.eshram-source-wrap');
+ if(wrap){const rect=wrap.getBoundingClientRect(),box=wrap.querySelector('.eshram-crop-box');if(e.target.closest('.eshram-crop-box'))dragState={eshram:true,move:true,x:e.clientX,y:e.clientY,rect,originX:eshramCrop.x,originY:eshramCrop.y,pointerId:e.pointerId};else{const px=Math.max(0,Math.min(1,(e.clientX-rect.left)/rect.width)),py=Math.max(0,Math.min(1,(e.clientY-rect.top)/rect.height));dragState={eshram:true,draw:true,rect,startX:px,startY:py,pointerId:e.pointerId};eshramCrop={x:px,y:py,w:0,h:0};box.style.left=(px*100)+'%';box.style.top=(py*100)+'%';box.style.width='0%';box.style.height='0%';}preview.setPointerCapture?.(e.pointerId);e.preventDefault();return;}
  const media=e.target.closest('.print-item img,.print-item canvas');
  if(!media)return;
  $('fitMode').value='cover';
@@ -284,7 +275,7 @@ preview.addEventListener('pointerdown',e=>{
 });
 preview.addEventListener('pointermove',e=>{
  if(!dragState||e.pointerId!==dragState.pointerId)return;
- if(dragState.eshram){const dy=(e.clientY-dragState.y)/dragState.rect.height;eshramCrop.y=Math.max(0,Math.min(1-eshramCrop.h,dragState.originY+dy));const b=preview.querySelector('.eshram-crop-box');if(b)b.style.top=(eshramCrop.y*100)+'%';return;}
+ if(dragState.eshram){const b=preview.querySelector('.eshram-crop-box');if(dragState.draw){const px=Math.max(0,Math.min(1,(e.clientX-dragState.rect.left)/dragState.rect.width)),py=Math.max(0,Math.min(1,(e.clientY-dragState.rect.top)/dragState.rect.height));eshramCrop.x=Math.min(dragState.startX,px);eshramCrop.y=Math.min(dragState.startY,py);eshramCrop.w=Math.abs(px-dragState.startX);eshramCrop.h=Math.abs(py-dragState.startY);b.style.left=(eshramCrop.x*100)+'%';b.style.top=(eshramCrop.y*100)+'%';b.style.width=(eshramCrop.w*100)+'%';b.style.height=(eshramCrop.h*100)+'%';}else if(dragState.move){const dx=(e.clientX-dragState.x)/dragState.rect.width,dy=(e.clientY-dragState.y)/dragState.rect.height;eshramCrop.x=Math.max(0,Math.min(1-eshramCrop.w,dragState.originX+dx));eshramCrop.y=Math.max(0,Math.min(1-eshramCrop.h,dragState.originY+dy));b.style.left=(eshramCrop.x*100)+'%';b.style.top=(eshramCrop.y*100)+'%';}return;}
  const dx=e.clientX-dragState.x,dy=e.clientY-dragState.y;
  $('cropX').value=String(Math.max(0,Math.min(100,dragState.cropX-dx/Math.max(1,dragState.width)*100)));
  $('cropY').value=String(Math.max(0,Math.min(100,dragState.cropY-dy/Math.max(1,dragState.height)*100)));
