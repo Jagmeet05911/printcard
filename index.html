@@ -132,6 +132,16 @@ function setPrintVars(){
  return [w,h];
 }
 function empty(){preview.innerHTML='<div class="empty-preview">📄<br>ਆਪਣੀ PDF ਜਾਂ Front/Back ਦੀਆਂ ਫੋਟੋਆਂ ਅੱਪਲੋਡ ਕਰੋ</div>';printBtn.disabled=true;$('fileInfo').textContent='ਹਾਲੇ ਕੋਈ ਫਾਈਲ ਨਹੀਂ ਚੁਣੀ';}
+function cloneRenderableNode(node){
+ if(node&&node.tagName==='CANVAS'){
+  const copy=document.createElement('canvas');
+  copy.width=node.width;copy.height=node.height;
+  const ctx=copy.getContext('2d');
+  if(ctx)ctx.drawImage(node,0,0);
+  return copy;
+ }
+ return node.cloneNode(true);
+}
 function makeItem(node,label){
  const item=document.createElement('div');item.className='print-item';item.dataset.label=label;
  item.appendChild(node);preview.appendChild(item);
@@ -170,7 +180,7 @@ async function loadFiles(files,options={}){
 function drawPreview(){
  preview.innerHTML='';
  currentItems.forEach((entry,i)=>{
-  const node=entry.node.cloneNode(true);node.style.transform='';node.style.objectPosition='var(--crop-x,50%) var(--crop-y,50%)';
+  const node=cloneRenderableNode(entry.node);node.style.transform='';node.style.objectPosition='var(--crop-x,50%) var(--crop-y,50%)';
   makeItem(node,entry.label);if(entry.eshram)preview.lastElementChild.classList.add('eshram-item');
   const cap=document.createElement('div');cap.className='page-caption';cap.textContent=entry.label;preview.lastElementChild.appendChild(cap);
  });
