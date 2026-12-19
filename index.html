@@ -97,7 +97,7 @@ main.file-printer{display:block!important;margin:0!important;padding:0!important
 <div id="eshramUploadGroup" hidden>
 <label for="eshramUpload">e-Shram ਦੀ ਇੱਕ-ਪੇਜ PDF ਅੱਪਲੋਡ ਕਰੋ</label>
 <input id="eshramUpload" type="file" accept="application/pdf,.pdf">
-<p class="hint">ਇੱਕੋ PDF ਪੇਜ ਵਿੱਚ Front ਅਤੇ Back ਦੋਵੇਂ ਹਿੱਸੇ ਹੋਣ। Preview ਵਿੱਚ Pocket Size ਵਾਲੇ ਫਰੇਮ ਨੂੰ ਕਾਰਡ ਦੇ ਹਿੱਸੇ ਉੱਤੇ ਲਿਆਓ, ਫਿਰ Zoom ਅਤੇ Crop ਸੈੱਟ ਕਰੋ।</p>
+<p class="hint">PDF ਦੇ ਇੱਕ ਪੇਜ ਉੱਤੇ Front ਉੱਪਰ ਅਤੇ Back ਹੇਠਾਂ ਹੋਣ। Auto ਨਾਲ ਵਾਧੂ ਖੱਬੀ ਖਾਲੀ ਜਗ੍ਹਾ ਆਪਣੇ ਆਪ ਕੱਟੇਗੀ; Manual ਨਾਲ ਆਪਣਾ Crop ਫਰੇਮ ਖਿੱਚੋ।</p><div class="grid2" style="margin-top:10px"><button class="primary" id="eshramAutoCrop" type="button">Auto Crop</button><button class="secondary" id="eshramManualCrop" type="button">Manual Crop</button></div>
 </div>
 <div class="grid2"><div><label for="sizePreset">ਪ੍ਰਿੰਟ ਸਾਈਜ਼</label><select id="sizePreset"><option value="85.6,54">ATM / PVC Card — 85.6 × 54 mm</option><option value="90,55">90 × 55 mm</option><option value="custom">ਆਪਣਾ ਸਾਈਜ਼</option></select></div><div><label for="fitMode">ਫਾਈਲ ਕਿਵੇਂ ਫਿੱਟ ਕਰਨੀ ਹੈ?</label><select id="fitMode"><option value="contain">Fit — ਪੂਰੀ ਫਾਈਲ ਦਿਖਾਓ</option><option value="cover">Fill — ਕਿਨਾਰਿਆਂ ਤੋਂ Crop ਹੋ ਸਕਦੀ ਹੈ</option></select></div></div>
 <div class="grid2" id="customDimensions" hidden><div><label for="outWidth">ਚੌੜਾਈ (mm)</label><input id="outWidth" type="number" min="10" max="297" step="0.1" value="85.6"></div><div><label for="outHeight">ਉਚਾਈ (mm)</label><input id="outHeight" type="number" min="10" max="420" step="0.1" value="54"></div></div>
@@ -186,7 +186,7 @@ async function loadFiles(files,options={}){
      const page=await doc.getPage(n),viewport=page.getViewport({scale:options.eshram?1.25:1.8});
      const canvas=document.createElement('canvas');canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);
      await page.render({canvasContext:canvas.getContext('2d'),viewport}).promise;
-     if(options.eshram){eshramCrop=detectContentCrop(canvas);const sideInset=Math.min(.015,eshramCrop.w*.04);eshramCrop.x+=sideInset;eshramCrop.w=Math.max(.1,eshramCrop.w-sideInset*2);}
+     if(options.eshram){eshramCrop={x:.36,y:.13,w:.58,h:.53,initialized:true};}
      currentItems.push({node:canvas,label:doc.numPages>1?file.name+' — ਪੇਜ '+n:label,eshram:!!options.eshram,ratio:viewport.width/viewport.height,page:options.eshram?page:null,pageWidth:viewport.width,pageHeight:viewport.height});
      if(options.eshram)document.documentElement.style.setProperty('--eshram-ratio',viewport.width/viewport.height);
     }
@@ -207,7 +207,7 @@ function drawPreview(){
    const wrap=document.createElement('div');wrap.className='eshram-source-wrap';wrap.dataset.index=String(i);
    const node=cloneRenderableNode(entry.node);node.style.width='100%';node.style.height='auto';wrap.appendChild(node);
    const box=document.createElement('div');box.className='eshram-crop-box';box.tabIndex=0;box.setAttribute('role','slider');box.setAttribute('aria-label','Crop frame. Use arrow keys to move.');box.title='ਫਰੇਮ ਚੁਣ ਕੇ ਕੀਬੋਰਡ ਦੇ Arrow ਬਟਨਾਂ ਨਾਲ ਹਿਲਾਓ';
-   if(!eshramCrop.initialized)eshramCrop={x:.30,y:.08,w:.54,h:.84,initialized:true};
+   if(!eshramCrop.initialized)eshramCrop={x:.36,y:.13,w:.58,h:.53,initialized:true};
    box.style.left=(eshramCrop.x*100)+'%';box.style.top=(eshramCrop.y*100)+'%';box.style.width=(eshramCrop.w*100)+'%';box.style.height=(eshramCrop.h*100)+'%';
    const tag=document.createElement('span');tag.className='eshram-crop-label';tag.textContent='ਕਾਰਡ ਦੇ ਆਲੇ-ਦੁਆਲੇ ਫਰੇਮ ਖਿੱਚੋ';box.appendChild(tag);wrap.appendChild(box);preview.appendChild(wrap);
    const note=document.createElement('div');note.className='hint';note.style.width='100%';note.style.textAlign='center';note.textContent='ਪੂਰੇ ਪੇਜ ਉੱਤੇ Front ਅਤੇ Back ਦੋਵਾਂ ਨੂੰ ਘੇਰਦਾ ਫਰੇਮ ਖਿੱਚੋ।';preview.appendChild(note);
@@ -227,6 +227,8 @@ function collectSelectedFiles(){
 }
 [upload,frontUpload,backUpload].forEach(el=>el.addEventListener('change',()=>loadFiles(collectSelectedFiles())));
 eshramUpload.addEventListener('change',()=>{const file=eshramUpload.files[0];if(!file){loadFiles([]);return;}if(!(file.type==='application/pdf'||file.name.toLowerCase().endsWith('.pdf'))){alert('e-Shram ਲਈ ਸਿਰਫ਼ PDF ਫਾਈਲ ਅੱਪਲੋਡ ਕਰੋ।');eshramUpload.value='';return;}upload.value='';frontUpload.value='';backUpload.value='';$('sizePreset').value='85.6,108';$('customDimensions').hidden=true;$('fitMode').value='cover';$('cropZoom').value='1';$('cropX').value='50';$('cropY').value='50';panX=0;panY=0;eshramCrop={x:.15,y:.15,w:.7,h:.7};$('basicCropControls').hidden=true;$('eshramManualHint').hidden=false;loadFiles([file],{eshram:true});});
+$('eshramAutoCrop').addEventListener('click',()=>{eshramCrop={x:.36,y:.13,w:.58,h:.53,initialized:true};drawPreview();});
+$('eshramManualCrop').addEventListener('click',()=>{eshramCrop={x:0,y:0,w:0,h:0,initialized:true};drawPreview();$('eshramManualHint').textContent='ਹੁਣ ਪੂਰੇ ਪੇਜ ਉੱਤੇ ਉਂਗਲ ਜਾਂ ਮਾਊਸ ਨਾਲ Front ਅਤੇ Back ਦੋਵਾਂ ਦੇ ਆਲੇ-ਦੁਆਲੇ ਨਵਾਂ ਫਰੇਮ ਖਿੱਚੋ।';});
 let selectedCategory='Aadhaar Card';
 const serviceInfo={
  'Aadhaar Card':{title:'Aadhaar Card Print',desc:'Aadhaar ਦੇ Front ਅਤੇ Back ਜਾਂ ਦੋ ਪੇਜਾਂ ਵਾਲੀ PDF ਅੱਪਲੋਡ ਕਰੋ।',back:true,hint:'Front ਅਤੇ Back ਵੱਖਰੇ ਅੱਪਲੋਡ ਕਰੋ ਜਾਂ ਦੋਵੇਂ ਪੇਜਾਂ ਵਾਲੀ PDF ਚੁਣੋ।'},
@@ -300,7 +302,7 @@ function stopCropDrag(e){
 }
 preview.addEventListener('pointerup',stopCropDrag);
 preview.addEventListener('pointercancel',stopCropDrag);
-$('resetCrop').addEventListener('click',()=>{panX=0;panY=0;$('cropZoom').value='1';$('cropX').value='50';$('cropY').value='50';refreshPreview()});
+$('resetCrop').addEventListener('click',()=>{panX=0;panY=0;$('cropZoom').value='1';$('cropX').value='50';$('cropY').value='50';if(selectedCategory==='e-Shram Card'){eshramCrop={x:.36,y:.13,w:.58,h:.53,initialized:true};drawPreview();}else refreshPreview()});
 async function makeEshramPrintCanvas(entry){
  const [mmW,mmH]=dimensions(),dpi=300,scale=dpi/72;
  const viewport=entry.page.getViewport({scale});
