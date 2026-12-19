@@ -201,8 +201,8 @@ function drawPreview(){
    eshramCrop.w=w;eshramCrop.h=h;
    eshramCrop.x=Math.max(0,Math.min(1-w,eshramCrop.x));eshramCrop.y=Math.max(0,Math.min(1-h,eshramCrop.y));
    box.style.left=(eshramCrop.x*100)+'%';box.style.top=(eshramCrop.y*100)+'%';box.style.width=(w*100)+'%';box.style.height=(h*100)+'%';
-   const tag=document.createElement('span');tag.className='eshram-crop-label';tag.textContent='ਇਸ ਫਰੇਮ ਨੂੰ ਕਾਰਡ ਉੱਤੇ ਰੱਖੋ';box.appendChild(tag);wrap.appendChild(box);preview.appendChild(wrap);
-   const note=document.createElement('div');note.className='hint';note.style.width='100%';note.style.textAlign='center';note.textContent='ਪੂਰਾ PDF ਪੇਜ ਦਿਖ ਰਿਹਾ ਹੈ — ਨੀਲੇ ਫਰੇਮ ਨੂੰ ਉਂਗਲ/ਮਾਊਸ ਨਾਲ ਖਿੱਚ ਕੇ ਕਾਰਡ ਉੱਤੇ ਰੱਖੋ।';preview.appendChild(note);
+   const tag=document.createElement('span');tag.className='eshram-crop-label';tag.textContent='Front + Back ਨੂੰ ਫਰੇਮ ਵਿੱਚ ਲਿਆਓ';box.appendChild(tag);wrap.appendChild(box);preview.appendChild(wrap);
+   const note=document.createElement('div');note.className='hint';note.style.width='100%';note.style.textAlign='center';note.textContent='Front ਉੱਪਰ ਅਤੇ Back ਹੇਠਾਂ ਰੱਖ ਕੇ ਨੀਲੇ ਲੰਬੇ ਫਰੇਮ ਨੂੰ ਸੱਜੇ-ਖੱਬੇ ਖਿਸਕਾਓ।';preview.appendChild(note);
   }else{
    const node=cloneRenderableNode(entry.node);node.style.transform='';node.style.objectPosition='var(--crop-x,50%) var(--crop-y,50%)';
    makeItem(node,entry.label);
@@ -218,7 +218,7 @@ function collectSelectedFiles(){
  return list;
 }
 [upload,frontUpload,backUpload].forEach(el=>el.addEventListener('change',()=>loadFiles(collectSelectedFiles())));
-eshramUpload.addEventListener('change',()=>{const file=eshramUpload.files[0];if(!file){loadFiles([]);return;}if(!(file.type==='application/pdf'||file.name.toLowerCase().endsWith('.pdf'))){alert('e-Shram ਲਈ ਸਿਰਫ਼ PDF ਫਾਈਲ ਅੱਪਲੋਡ ਕਰੋ।');eshramUpload.value='';return;}upload.value='';frontUpload.value='';backUpload.value='';$('sizePreset').value='85.6,54';$('customDimensions').hidden=true;$('fitMode').value='cover';$('cropZoom').value='1';$('cropX').value='50';$('cropY').value='50';panX=0;panY=0;eshramCrop={x:.18,y:.18,w:.64,h:.40};loadFiles([file],{eshram:true});});
+eshramUpload.addEventListener('change',()=>{const file=eshramUpload.files[0];if(!file){loadFiles([]);return;}if(!(file.type==='application/pdf'||file.name.toLowerCase().endsWith('.pdf'))){alert('e-Shram ਲਈ ਸਿਰਫ਼ PDF ਫਾਈਲ ਅੱਪਲੋਡ ਕਰੋ।');eshramUpload.value='';return;}upload.value='';frontUpload.value='';backUpload.value='';$('sizePreset').value='85.6,108';$('customDimensions').hidden=true;$('fitMode').value='cover';$('cropZoom').value='1';$('cropX').value='50';$('cropY').value='50';panX=0;panY=0;eshramCrop={x:.18,y:.18,w:.64,h:.40};loadFiles([file],{eshram:true});});
 let selectedCategory='Aadhaar Card';
 const serviceInfo={
  'Aadhaar Card':{title:'Aadhaar Card Print',desc:'Aadhaar ਦੇ Front ਅਤੇ Back ਜਾਂ ਦੋ ਪੇਜਾਂ ਵਾਲੀ PDF ਅੱਪਲੋਡ ਕਰੋ।',back:true,hint:'Front ਅਤੇ Back ਵੱਖਰੇ ਅੱਪਲੋਡ ਕਰੋ ਜਾਂ ਦੋਵੇਂ ਪੇਜਾਂ ਵਾਲੀ PDF ਚੁਣੋ।'},
@@ -284,7 +284,7 @@ preview.addEventListener('pointerdown',e=>{
 });
 preview.addEventListener('pointermove',e=>{
  if(!dragState||e.pointerId!==dragState.pointerId)return;
- if(dragState.eshram){const dx=(e.clientX-dragState.x)/dragState.rect.width,dy=(e.clientY-dragState.y)/dragState.rect.height;eshramCrop.x=Math.max(0,Math.min(1-eshramCrop.w,dragState.originX+dx));eshramCrop.y=Math.max(0,Math.min(1-eshramCrop.h,dragState.originY+dy));const b=preview.querySelector('.eshram-crop-box');if(b){b.style.left=(eshramCrop.x*100)+'%';b.style.top=(eshramCrop.y*100)+'%'}return;}
+ if(dragState.eshram){const dx=(e.clientX-dragState.x)/dragState.rect.width;eshramCrop.x=Math.max(0,Math.min(1-eshramCrop.w,dragState.originX+dx));const b=preview.querySelector('.eshram-crop-box');if(b)b.style.left=(eshramCrop.x*100)+'%';return;}
  const dx=e.clientX-dragState.x,dy=e.clientY-dragState.y;
  $('cropX').value=String(Math.max(0,Math.min(100,dragState.cropX-dx/Math.max(1,dragState.width)*100)));
  $('cropY').value=String(Math.max(0,Math.min(100,dragState.cropY-dy/Math.max(1,dragState.height)*100)));
